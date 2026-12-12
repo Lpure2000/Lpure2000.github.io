@@ -174,20 +174,18 @@ body {
 @keyframes spin { to { transform: rotate(360deg); } }
 .orbit-lulu {
   position: absolute; left: 50%; top: 50%;
-  width: 60px; height: 60px; object-fit: cover;
-  border-radius: 46% 54% 52% 48% / 44% 48% 56% 52%;
-  border: 3px solid rgba(255, 255, 255, 0.9);
+  height: 72px; width: auto;
   transform: translate(-50%, -50%);
   animation: sunpulse 4s ease-in-out infinite;
   z-index: 3;
 }
 @keyframes sunpulse {
   0%, 100% {
-    box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.7), 0 0 22px rgba(255, 190, 80, 0.5);
+    filter: drop-shadow(0 0 10px rgba(255, 201, 60, 0.55)) drop-shadow(0 0 26px rgba(255, 170, 60, 0.3));
     transform: translate(-50%, -50%) scale(1);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(255, 201, 60, 0.35), 0 0 44px rgba(255, 170, 60, 0.7);
+    filter: drop-shadow(0 0 18px rgba(255, 201, 60, 0.85)) drop-shadow(0 0 44px rgba(255, 170, 60, 0.5));
     transform: translate(-50%, -50%) scale(1.05);
   }
 }
@@ -384,12 +382,9 @@ body {
 /* ===== 终端 ===== */
 .terminal { max-width: 720px; margin: 40px auto 0; overflow: visible; position: relative; }
 .terminal-lulu {
-  position: absolute; top: -38px; right: 18px;
-  width: 62px; height: 62px; object-fit: cover;
-  border-radius: 46% 54% 52% 48% / 44% 48% 56% 52%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-  transform: rotate(6deg);
+  position: absolute; top: -46px; right: 14px;
+  height: 78px; width: auto;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
   animation: bob 5s ease-in-out infinite;
   z-index: 2;
 }
@@ -427,12 +422,9 @@ body {
   position: relative; overflow: visible;
 }
 .contact-lulu {
-  position: absolute; top: -34px; right: -18px;
-  width: 68px; height: 68px; object-fit: cover;
-  border-radius: 46% 54% 52% 48% / 44% 48% 56% 52%;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  transform: rotate(-8deg);
+  position: absolute; top: -42px; right: -12px;
+  height: 86px; width: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.5));
   animation: bob 5s ease-in-out infinite;
   z-index: 2;
 }
@@ -497,14 +489,14 @@ body {
   .job-role { grid-column: 1 / -1; order: 3; }
   .job-city { display: none; }
   .contact-card { padding: 36px 24px; }
-  .contact-lulu { top: -26px; right: 6px; width: 54px; height: 54px; }
-  .terminal-lulu { width: 48px; height: 48px; top: -26px; right: 10px; }
+  .contact-lulu { top: -30px; right: 4px; height: 58px; }
+  .terminal-lulu { height: 52px; top: -30px; right: 8px; }
   .contact-meta { gap: 22px; }
   .orbit-stage { width: 100%; aspect-ratio: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 14px; perspective: none; }
   .orbit-system { position: static; transform: none; display: contents; }
   .orbit-ring { display: none; }
   .orbit-spin { position: static; animation: none !important; transform-style: flat; }
-  .orbit-lulu { position: static; transform: none !important; width: 72px; height: 72px; margin: 0 auto 6px; animation: none; box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.7), 0 10px 28px rgba(255, 190, 80, 0.4); }
+  .orbit-lulu { position: static; transform: none !important; height: 84px; margin: 0 auto 6px; animation: none; filter: drop-shadow(0 0 14px rgba(255, 190, 80, 0.5)); }
   .planet { position: static; transform: none !important; animation: none !important; padding: 8px 4px; }
   .planet .ball { width: 22px !important; height: 22px !important; }
   .p-label { font-size: 13px; }
