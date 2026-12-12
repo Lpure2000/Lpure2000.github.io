@@ -33,6 +33,9 @@ body {
 
 .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
+/* 桌面排版固定 1080px 宽，窄屏由 script.js 整体等比缩放 */
+.page { width: 1080px; margin: 0 auto; }
+
 /* 极光背景 */
 .aurora {
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -501,32 +504,4 @@ body {
   border-top: 1px solid var(--line);
 }
 
-/* ===== 响应式 ===== */
-@media (max-width: 860px) {
-  .hero { padding: 70px 0 50px; }
-  .hero-inner { grid-template-columns: 1fr; gap: 20px; }
-  .hero-text { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .hero-lulu { height: 110px; }
-  .wave-title { font-size: 40px; }
-  .hero-sub { font-size: 17px; }
-  .sec-title { font-size: 26px; }
-  .bento { grid-template-columns: 1fr; }
-  .spec-row { grid-template-columns: 1fr; gap: 10px; padding: 16px 6px; }
-  .spec-chain { padding-top: 0; }
-  .job-row { grid-template-columns: 1fr auto; row-gap: 6px; }
-  .job-role { grid-column: 1 / -1; order: 3; }
-  .job-city { display: none; }
-  .contact-card { padding: 36px 24px; }
-  .contact-lulu { top: -30px; right: 4px; height: 58px; }
-  .terminal-lulu { height: 52px; top: -30px; right: 8px; }
-  .contact-meta { gap: 22px; }
-  .orbit-stage { width: 100%; aspect-ratio: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 14px; perspective: none; }
-  .orbit-system { position: static; transform: none; display: contents; }
-  .orbit-ring { display: none; }
-  .orbit-spin { position: static; animation: none !important; transform-style: flat; }
-  .orbit-lulu { position: static; transform: none !important; height: 84px; margin: 0 auto 6px; animation: none; filter: drop-shadow(0 0 14px rgba(255, 190, 80, 0.5)); }
-  .planet { position: static; transform: none !important; animation: none !important; padding: 8px 4px; }
-  .planet .ball { width: 22px !important; height: 22px !important; }
-  .p-label { font-size: 13px; }
-  .orbit-stage:hover .planet { transform: none !important; }
-}
+

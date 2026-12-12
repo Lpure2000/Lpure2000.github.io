@@ -1,4 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // 窄屏整体等比缩放（页面按 1080px 桌面宽度排版，手机上也呈现同一效果）
+  const page = document.getElementById('page');
+  const fitPage = () => {
+    page.style.zoom = Math.min(1, document.documentElement.clientWidth / 1080);
+  };
+  fitPage();
+  window.addEventListener('resize', fitPage);
+
   // 岗位筛选
   const filterBar = document.getElementById('filterBar');
   const rows = document.querySelectorAll('.job-row');
