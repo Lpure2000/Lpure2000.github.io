@@ -1,24 +1,68 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 移动端菜单
-  const toggle = document.querySelector('.nav-toggle');
-  const links = document.querySelector('.nav-links');
-  toggle.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-  });
-  links.querySelectorAll('a').forEach(a =>
-    a.addEventListener('click', () => links.classList.remove('open'))
-  );
-
-  // 案例筛选
+  // 岗位筛选
   const filterBar = document.getElementById('filterBar');
-  const cards = document.querySelectorAll('.route-card');
+  const rows = document.querySelectorAll('.job-row');
   filterBar.addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
     filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     const f = btn.dataset.filter;
-    cards.forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.industry !== f));
+    rows.forEach(r => r.classList.toggle('hide', f !== 'all' && r.dataset.industry !== f));
+  });
+
+  // 滚动渐显
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('visible');
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 数字滚动
+  const animateNum = el => {
+    const target = +el.dataset.count;
+    const dur = 1400;
+    const t0 = performance.now();
+    const tick = now => {
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const numIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      animateNum(en.target);
+      numIO.unobserve(en.target);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.tile-num').forEach(el => numIO.observe(el));
+
+  // 微信复制
+  const wechatBtn = document.getElementById('wechatCopy');
+  const toast = document.createElement('span');
+  toast.className = 'copy-toast';
+  toast.textContent = '已复制微信号：lpureliu';
+  document.body.appendChild(toast);
+  let toastTimer;
+  wechatBtn.addEventListener('click', async () => {
+    const id = 'lpureliu';
+    try {
+      await navigator.clipboard.writeText(id);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = id;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
   });
 });

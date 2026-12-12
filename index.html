@@ -3,220 +3,205 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>刘浦 · 专业猎头顾问</title>
-  <meta name="description" content="专注互联网与高科技行业的中高端人才寻访，在招岗位地图与脱敏成功案例展示。">
+  <title>Lpure'小噜 · AI 人才连接者</title>
+  <meta name="description" content="AI 时代的中高端人才寻访：大模型、算法工程、产品与运营方向的定向寻访与岗位地图。">
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="assets/lulu.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <header class="site-header">
-    <nav class="nav container">
-      <span class="logo">刘浦·猎聘顾问</span>
-      <button class="nav-toggle" aria-label="菜单" aria-expanded="false">☰</button>
-      <ul class="nav-links">
-        <li><a href="#about">关于我</a></li>
-        <li><a href="#jobs">在招机会</a></li>
-        <li><a href="#workbench">工作台</a></li>
-        <li><a href="#privacy">合规声明</a></li>
-        <li><a href="#contact">联系我</a></li>
-      </ul>
-    </nav>
-  </header>
+  <div class="aurora" aria-hidden="true"></div>
 
-  <section class="hero" id="about">
+  <section class="hero" id="top">
     <div class="container hero-inner">
       <div class="hero-text">
-        <div class="ticker"><span class="ticker-dot"></span>今日播报：各位早上好，今天适合把名单再核实一轮～</div>
-        <h1>你好，我是<span class="accent">刘浦</span></h1>
-        <p class="tagline">专注互联网 / 人工智能 / 新能源赛道的中高端人才寻访</p>
-        <p class="intro">
-          10 年+ 猎头经验，累计交付 300+ 个关键岗位，覆盖技术、产品、运营与管理序列。
-          我擅长理解业务、精准画像、快速触达，帮助企业在关键人才争夺中先人一步。
-        </p>
-        <div class="hero-stats">
-          <div class="stat"><strong>300+</strong><span>成功交付岗位</span></div>
-          <div class="stat"><strong>95%</strong><span>试用期通过率</span></div>
-          <div class="stat"><strong>28天</strong><span>平均到岗周期</span></div>
-        </div>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#jobs">看看在招机会</a>
-          <a class="btn btn-ghost" href="#contact">委托寻访</a>
+        <img class="hero-lulu" src="assets/lulu-cut.png" alt="噜噜">
+        <p class="eyebrow"><span class="pulse-dot"></span>AI TALENT PARTNER · ONLINE</p>
+        <h1 class="wave-title" aria-label="Lpure小噜">
+          <span style="--i:0">L</span><span style="--i:1">p</span><span style="--i:2">u</span><span style="--i:3">r</span><span style="--i:4">e</span><span class="sep" style="--i:5">'</span><span class="cn" style="--i:6">小</span><span class="cn" style="--i:7">噜</span>
+        </h1>
+        <p class="hero-sub">在 AI 时代，把对的<em>人</em>连接到对的<em>位置</em>。</p>
+        <div class="hero-links">
+          <a class="hlink" href="https://github.com/Lpure2000" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.26.72-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          </a>
+          <a class="hlink" href="mailto:lpureliu@163.com" aria-label="邮箱">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6.2L21 7"/></svg>
+          </a>
+          <button class="hlink" id="wechatCopy" type="button" aria-label="复制微信号">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.3 4C5.3 4 2 6.9 2 10.4c0 2 1.1 3.7 2.8 4.9l-.7 2.3 2.6-1.3c.8.3 1.6.4 2.5.4h.3a6.6 6.6 0 0 1-.3-2c0-3.5 3.2-6.3 7.1-6.3h.3C16.3 6 13.2 4 9.3 4zM6.8 8.8a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM22 13.9c0-2.9-2.7-5.2-6-5.2s-6 2.3-6 5.2 2.7 5.2 6 5.2c.7 0 1.4-.1 2-.3l2.2 1.1-.6-2c1.5-.9 2.4-2.4 2.4-4zm-8-1.6a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zm4 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>
+          </button>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="lulu-blob">
-          <img src="assets/lulu.png" alt="噜噜 — 我的吉祥物，象征着靠谱与松弛感">
-        </div>
-        <span class="float-chip chip-a">技术 VP</span>
-        <span class="float-chip chip-b">AI 算法</span>
-        <span class="float-chip chip-c">28天到岗</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title">人才护照</h2>
-      <p class="section-desc">我的服务画像，一页看懂我能帮你什么。</p>
-      <div class="passport">
-        <div class="passport-photo">
-          <img src="assets/lulu.png" alt="刘浦的吉祥物噜噜">
-          <span class="passport-stamp">已核实 ✓</span>
-        </div>
-        <div class="passport-info">
-          <h3>刘浦 <span>/ talent partner · 靠谱的寻访人</span></h3>
-          <dl class="passport-grid">
-            <div><dt>岗位层级</dt><dd>总监级 / VP / 专家 / Tech Lead</dd></div>
-            <div><dt>覆盖地域</dt><dd>北京、上海、杭州、深圳</dd></div>
-            <div><dt>人才库</dt><dd>3000+ 条核实人才档案</dd></div>
-            <div><dt>服务方式</dt><dd>定向寻访 · 人才 Mapping · RPO</dd></div>
-          </dl>
-          <h4>专注赛道</h4>
-          <ul class="chips">
-            <li>LLM / 大模型</li>
-            <li>算法工程</li>
-            <li>产品与运营</li>
-            <li>新能源 / 硬科技</li>
-            <li>组织与职级咨询</li>
-            <li>候选人体验</li>
-          </ul>
-          <div class="passport-links">
-            <a href="https://github.com/lp153" target="_blank" rel="noopener">GitHub · lp153</a>
-            <a href="mailto:liupu@example.com">liupu@example.com</a>
+      <div class="orbit-nav">
+        <div class="orbit-stage">
+          <img class="orbit-lulu" src="assets/lulu.png" alt="">
+          <div class="orbit-system">
+            <div class="orbit-ring r1"></div>
+            <div class="orbit-ring r2"></div>
+            <div class="orbit-ring r3"></div>
+            <div class="orbit-ring r4"></div>
+            <div class="orbit-spin s1">
+              <a href="#profile" class="planet p1"><span class="ball"></span><span class="p-label">PROFILE</span></a>
+            </div>
+            <div class="orbit-spin s2">
+              <a href="#jobs" class="planet p2"><span class="ball"></span><span class="p-label">OPEN ROLES</span></a>
+            </div>
+            <div class="orbit-spin s3">
+              <a href="#terminal" class="planet p3"><span class="ball"></span><span class="p-label">工作台</span></a>
+            </div>
+            <div class="orbit-spin s4">
+              <a href="#contact" class="planet p4"><span class="ball"></span><span class="p-label">CONTACT</span></a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="jobs">
+  <section class="section" id="profile">
     <div class="container">
-      <h2 class="section-title">在招机会 · 岗位地图</h2>
-      <p class="section-desc">长期合作的一线团队与在招方向（客户信息已脱敏，按公司归类、持续更新）。想聊任意方向，随时联系我～</p>
-      <div class="filter-bar" id="filterBar">
+      <p class="sec-index reveal"><img class="sec-lulu" style="--d:0s" src="assets/lulu.png" alt="">01 / PROFILE</p>
+      <h2 class="sec-title reveal">用数据说话的寻访者</h2>
+      <div class="bento">
+        <div class="glass tile reveal">
+          <span class="tile-num" data-count="1000">0</span><span class="tile-plus">+</span>
+          <p class="tile-label">TALENT POOL · 人才库</p>
+        </div>
+        <div class="glass tile reveal">
+          <span class="tile-num" data-count="99">0</span><span class="tile-plus">%</span>
+          <p class="tile-label">RETENTION · 试用期通过率</p>
+        </div>
+        <div class="glass tile reveal">
+          <span class="tile-num" data-count="98">0</span><span class="tile-plus">%</span>
+          <p class="tile-label">SALARY SATISFACTION · 满意度</p>
+        </div>
+        <div class="glass tile-wide spec reveal">
+          <div class="spec-row">
+            <span class="spec-key"><b>01</b>招聘方向</span>
+            <p class="spec-chain">预训练 <i>·</i> 后训练 <i>·</i> Agent <i>·</i> 评测 <i>·</i> Infra</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key"><b>02</b>岗位职级</span>
+            <p class="spec-chain">工程师 <i>→</i> 专家 <i>→</i> 负责人 <i>→</i> 联合创始人</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key"><b>03</b>招聘地点</span>
+            <p class="spec-chain">北京 <i>·</i> 上海 <i>·</i> 杭州 <i>·</i> 深圳</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key"><b>04</b>专注赛道</span>
+            <p class="spec-chain">LLM 预训练 <i>·</i> LLM 后训练 <i>·</i> 多模态生成 <i>·</i> 多模态理解 <i>·</i> RLHF <i>·</i> Infra</p>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key"><b>05</b>Link 来源</span>
+            <p class="spec-chain">转介绍 <i>›</i> 社媒 <i>›</i> 招聘渠道</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="jobs">
+    <div class="container">
+      <p class="sec-index reveal"><img class="sec-lulu" style="--d:.6s" src="assets/lulu.png" alt="">02 / OPEN ROLES</p>
+      <h2 class="sec-title reveal">在招方向</h2>
+      <p class="sec-desc reveal">长期合作的一线团队与在招方向，客户信息已脱敏，持续更新。</p>
+      <div class="filter-bar reveal" id="filterBar">
         <button class="filter-btn active" data-filter="all">全部</button>
-        <button class="filter-btn" data-filter="互联网">互联网</button>
-        <button class="filter-btn" data-filter="人工智能">人工智能</button>
-        <button class="filter-btn" data-filter="新能源">新能源</button>
-        <button class="filter-btn" data-filter="消费电子">消费电子</button>
+        <button class="filter-btn" data-filter="大模型">大模型</button>
+        <button class="filter-btn" data-filter="应用">AI 应用</button>
+        <button class="filter-btn" data-filter="infra">Infra</button>
       </div>
-      <div class="routes">
-        <article class="route-card" data-industry="人工智能">
-          <div class="route-head">
-            <span class="route-no">航线 01</span>
-            <h3>某头部互联网公司 · 大模型事业部</h3>
-            <span class="route-city">北京 / 杭州</span>
-          </div>
-          <ul>
-            <li><strong>基座模型团队</strong>：预训练、后训练方向，人才密度高、算力资源充足</li>
-            <li><strong>Agent 应用团队</strong>：Agentic、Coding 方向，业务与模型结合紧密</li>
-          </ul>
-        </article>
-        <article class="route-card" data-industry="互联网">
-          <div class="route-head">
-            <span class="route-no">航线 02</span>
-            <h3>某一线电商平台 · 核心算法部</h3>
-            <span class="route-city">上海 / 北京</span>
-          </div>
-          <ul>
-            <li><strong>推荐与搜索团队</strong>：主站核心流量业务，岗位多、晋升通道清晰</li>
-            <li><strong>广告算法团队</strong>：海外增势业务，数据资源与落地场景优秀</li>
-          </ul>
-        </article>
-        <article class="route-card" data-industry="人工智能">
-          <div class="route-head">
-            <span class="route-no">航线 03</span>
-            <h3>某 AI 独角兽 · 前沿研究院</h3>
-            <span class="route-city">北京 / 上海</span>
-          </div>
-          <ul>
-            <li><strong>基座研究组</strong>：预训练数据、Scaling Law 等底层方向，技术 bar 高、薪资高</li>
-            <li><strong>多模态组</strong>：多模态基座与评测，团队新建、坑位多</li>
-          </ul>
-        </article>
-        <article class="route-card" data-industry="新能源">
-          <div class="route-head">
-            <span class="route-no">航线 04</span>
-            <h3>某动力电池头部企业 · 智能制造中心</h3>
-            <span class="route-city">上海 / 常州</span>
-          </div>
-          <ul>
-            <li><strong>制造总监岗</strong>：跨行业人才友好，整体交付周期约 2 个月</li>
-            <li><strong>工艺专家序列</strong>：批量岗位，按结果付费</li>
-          </ul>
-        </article>
-        <article class="route-card" data-industry="消费电子">
-          <div class="route-head">
-            <span class="route-no">航线 05</span>
-            <h3>某智能硬件厂商 · 核心产品线</h3>
-            <span class="route-city">深圳</span>
-          </div>
-          <ul>
-            <li><strong>供应链 VP</strong>：定向挖掘竞对核心团队，薪酬方案一次谈成</li>
-            <li><strong>嵌入式算法专家</strong>：端侧模型部署方向，急招</li>
-          </ul>
-        </article>
-        <article class="route-card" data-industry="互联网">
-          <div class="route-head">
-            <span class="route-no">航线 06</span>
-            <h3>某内容平台 · 国际化事业部</h3>
-            <span class="route-city">北京 / 新加坡</span>
-          </div>
-          <ul>
-            <li><strong>技术 VP</strong>：3 周内锁定 4 位候选人，45 天完成入职</li>
-            <li><strong>产品总监</strong>：批量推荐 8 人进终面，2 人入职且超预期</li>
-          </ul>
-        </article>
+      <div class="job-list">
+        <a href="#contact" class="job-row glass reveal" data-industry="大模型">
+          <span class="job-co">某头部互联网 · 大模型事业部</span>
+          <span class="job-role">预训练 / 后训练 / Agentic</span>
+          <span class="job-city">北京 · 杭州</span>
+          <span class="job-arrow">→</span>
+        </a>
+        <a href="#contact" class="job-row glass reveal" data-industry="应用">
+          <span class="job-co">某 AI 独角兽 · 前沿研究院</span>
+          <span class="job-role">多模态 / Scaling Law</span>
+          <span class="job-city">北京 · 上海</span>
+          <span class="job-arrow">→</span>
+        </a>
+        <a href="#contact" class="job-row glass reveal" data-industry="infra">
+          <span class="job-co">某一线平台 · 基础设施部</span>
+          <span class="job-role">训练框架 / 推理加速 / 算子</span>
+          <span class="job-city">上海 · 深圳</span>
+          <span class="job-arrow">→</span>
+        </a>
+        <a href="#contact" class="job-row glass reveal" data-industry="应用">
+          <span class="job-co">某智能硬件厂商 · 核心产品线</span>
+          <span class="job-role">端侧模型 / 嵌入式算法</span>
+          <span class="job-city">深圳</span>
+          <span class="job-arrow">→</span>
+        </a>
+        <a href="#contact" class="job-row glass reveal" data-industry="infra">
+          <span class="job-co">某云计算大厂 · AI 平台部</span>
+          <span class="job-role">GPU 调度 / ML Platform</span>
+          <span class="job-city">北京</span>
+          <span class="job-arrow">→</span>
+        </a>
+        <a href="#contact" class="job-row glass reveal" data-industry="大模型">
+          <span class="job-co">某内容平台 · 国际化事业部</span>
+          <span class="job-role">推荐大模型 / 搜索算法</span>
+          <span class="job-city">北京 · 新加坡</span>
+          <span class="job-arrow">→</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="workbench">
+  <section class="section" id="terminal">
     <div class="container">
-      <h2 class="section-title">小岛工作台</h2>
-      <p class="section-desc">我的服务逻辑，用一段伪代码说清楚。</p>
-      <div class="code-card">
-        <div class="code-dots"><i></i><i></i><i></i></div>
-<pre><code>const liupu = createTalentPartner({
-  role: "刘浦",
-  focus: ["LLM", "算法工程", "产品运营"],
-  pool: "3000+ verified",
-  promise: "诚实匹配，绝不夸大",
-});  // 把混乱的简历海变成清晰航线</code></pre>
+      <p class="sec-index reveal"><img class="sec-lulu" style="--d:1.2s" src="assets/lulu.png" alt="">03 / PLAYBOOK</p>
+      <h2 class="sec-title reveal">我的工作台</h2>
+      <div class="terminal glass reveal">
+        <img class="terminal-lulu" src="assets/lulu.png" alt="">
+        <div class="term-bar">
+          <i></i><i></i><i></i>
+          <span class="term-title">liupu@lulu — zsh</span>
+        </div>
+<pre class="term-body"><code><span class="c-dim">$</span> whoami
+<span class="c-str">"AI 人才连接者 · 10 年寻访经验"</span>
+<span class="c-dim">$</span> cat methodology.txt
+<span class="c-key">1.</span> 深度理解业务，而不是转发 JD
+<span class="c-key">2.</span> Mapping 驱动，定向触达被动候选人
+<span class="c-key">3.</span> 诚实匹配，不夸大、不保 Offer
+<span class="c-dim">$</span> <span class="cursor">▊</span></code></pre>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="privacy">
-    <div class="container">
-      <h2 class="section-title">隐私与合规声明</h2>
-      <ul class="privacy-list">
-        <li>简历仅经候选人本人授权后推荐</li>
-        <li>客户与候选人信息展示均已脱敏</li>
-        <li>不承诺保 Offer、不夸大成功率</li>
-      </ul>
     </div>
   </section>
 
   <section class="section" id="contact">
     <div class="container">
-      <h2 class="section-title">给我递一封信</h2>
-      <div class="contact-card">
+      <p class="sec-index reveal"><img class="sec-lulu" style="--d:1.8s" src="assets/lulu.png" alt="">04 / CONTACT</p>
+      <h2 class="sec-title reveal">开启一次对话</h2>
+      <div class="contact-card glass reveal">
         <img class="contact-lulu" src="assets/lulu.png" alt="">
-        <p>想聊行业、看机会，或只是交流，都欢迎来信～</p>
-        <ul class="contact-list">
-          <li><span>微信</span><strong>your-wechat-id</strong></li>
-          <li><span>邮箱</span><strong>liupu@example.com</strong></li>
-          <li><span>电话</span><strong>138-0000-0000</strong></li>
+        <p class="contact-lead">无论是招聘需求、看机会，还是聊聊行业——<br>随时找我。</p>
+        <div class="contact-actions">
+          <a class="btn-primary" href="mailto:liupu@example.com">liupu@example.com</a>
+          <a class="btn-ghost" href="https://github.com/Lpure2000" target="_blank" rel="noopener">GitHub / Lpure2000</a>
+        </div>
+        <ul class="contact-meta">
+          <li><span>WECHAT</span><strong>your-wechat-id</strong></li>
+          <li><span>PHONE</span><strong>138-0000-0000</strong></li>
+          <li><span>BASE</span><strong>北京 · 上海 · 杭州 · 深圳</strong></li>
         </ul>
-        <p class="note">为保护客户与候选人隐私，本站仅展示脱敏信息，详细合作案例可私下提供。</p>
+        <p class="contact-note">// 简历仅经授权推荐 · 客户与候选人信息均已脱敏</p>
       </div>
     </div>
   </section>
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 刘浦 · 猎头顾问 | 本站信息均已脱敏处理</p>
+      <p>© 2026 Lpure'小噜 · Designed in the AI era · 本站信息均已脱敏</p>
     </div>
   </footer>
 
