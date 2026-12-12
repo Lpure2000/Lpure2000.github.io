@@ -204,17 +204,17 @@ body {
   position: absolute; left: 50%; top: 50%;
   height: 72px; width: auto;
   transform: translate(-50%, -50%);
-  animation: sunpulse 4s ease-in-out infinite;
+  animation: sunpulse 6s ease-in-out infinite;
   z-index: 3;
 }
 @keyframes sunpulse {
   0%, 100% {
     filter: drop-shadow(0 0 10px rgba(255, 201, 60, 0.55)) drop-shadow(0 0 26px rgba(255, 170, 60, 0.3));
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) rotate(-3deg) scale(1);
   }
   50% {
     filter: drop-shadow(0 0 18px rgba(255, 201, 60, 0.85)) drop-shadow(0 0 44px rgba(255, 170, 60, 0.5));
-    transform: translate(-50%, -50%) scale(1.05);
+    transform: translate(-50%, -50%) rotate(3deg) scale(1.04);
   }
 }
 .orbit-spin {
