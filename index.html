@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lpure'小噜 · AI 人才连接者</title>
   <meta name="description" content="AI 时代的中高端人才寻访：大模型、算法工程、产品与运营方向的定向寻访与岗位地图。">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=22">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,30 @@
 <body>
 
   <div class="aurora" aria-hidden="true"></div>
+
+  <div class="float-clock" id="floatClock" aria-label="实时日历与时间">
+    <div class="fc-cal"><span class="fc-cal-month" id="fcMonth"></span><span id="fcDay"></span><span class="fc-cal-day-unit">日</span></div>
+    <span class="fc-week"><span class="pulse-dot"></span><span id="fcWeek"></span></span>
+    <span class="fc-time" id="fcTime"></span>
+  </div>
+
+  <div class="float-chat" id="floatChat">
+    <div class="fc-pop" id="fcPop" hidden>
+      <div class="fc-pop-head">
+        <span>随时交流</span>
+        <button type="button" id="fcClose" aria-label="收起对话窗">×</button>
+      </div>
+      <div class="fc-pop-msgs" id="fcMsgs" aria-live="polite"></div>
+      <form class="fc-pop-form" id="fcForm">
+        <input type="text" id="fcInput" placeholder="留言与04 CONTACT对话框同步且私密" maxlength="500" required autocomplete="off" aria-label="快速留言">
+        <button type="submit">发送</button>
+      </form>
+    </div>
+    <button class="chat-capsule" id="chatCapsule" type="button" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>随时交流</span>
+    </button>
+  </div>
 
   <div class="page" id="page">
 
@@ -29,6 +53,12 @@
             <span style="--i:0">L</span><span style="--i:1">p</span><span style="--i:2">u</span><span style="--i:3">r</span><span style="--i:4">e</span><span class="sep" style="--i:5">'</span><span class="cn" style="--i:6">小</span><span class="cn" style="--i:7">噜</span>
           </h1>
           <p class="hero-sub">在 AI 时代，把对的<em>人</em>连接到对的<em>位置</em>。</p>
+          <div class="hero-tags">
+            <a class="hero-tag" href="#jobs" data-industry="AI算法">AI算法</a>
+            <a class="hero-tag" href="#jobs" data-industry="具身算法">具身算法</a>
+            <a class="hero-tag" href="#jobs" data-industry="Infra">Infra</a>
+            <span class="hero-tag">行业资讯</span>
+          </div>
           <div class="hero-links">
             <a class="hlink" href="https://github.com/Lpure2000" target="_blank" rel="noopener" aria-label="GitHub">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.26.72-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
@@ -36,7 +66,7 @@
             <a class="hlink" href="mailto:lpureliu@163.com" aria-label="邮箱">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6.2L21 7"/></svg>
             </a>
-            <button class="hlink" id="wechatCopy" type="button" aria-label="复制微信号">
+            <button class="hlink" id="wechatCopy" data-copy-wechat type="button" aria-label="复制微信号">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.3 4C5.3 4 2 6.9 2 10.4c0 2 1.1 3.7 2.8 4.9l-.7 2.3 2.6-1.3c.8.3 1.6.4 2.5.4h.3a6.6 6.6 0 0 1-.3-2c0-3.5 3.2-6.3 7.1-6.3h.3C16.3 6 13.2 4 9.3 4zM6.8 8.8a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM22 13.9c0-2.9-2.7-5.2-6-5.2s-6 2.3-6 5.2 2.7 5.2 6 5.2c.7 0 1.4-.1 2-.3l2.2 1.1-.6-2c1.5-.9 2.4-2.4 2.4-4zm-8-1.6a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zm4 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>
             </button>
           </div>
@@ -102,10 +132,6 @@
             <span class="spec-key"><b>04</b>专注赛道</span>
             <p class="spec-chain">LLM 预训练 <i>·</i> LLM 后训练 <i>·</i> 多模态生成 <i>·</i> 多模态理解 <i>·</i> RLHF <i>·</i> Infra</p>
           </div>
-          <div class="spec-row">
-            <span class="spec-key"><b>05</b>Link 来源</span>
-            <p class="spec-chain">转介绍 <i>›</i> 社媒 <i>›</i> 招聘渠道</p>
-          </div>
         </div>
       </div>
     </div>
@@ -115,51 +141,139 @@
     <div class="container">
       <p class="sec-index reveal"><img class="sec-lulu" style="--d:.6s" src="assets/lulu-cut.png" alt="">02 / OPEN ROLES</p>
       <h2 class="sec-title reveal">在招方向</h2>
-      <p class="sec-desc reveal">长期合作的一线团队与在招方向，客户信息已脱敏，持续更新。</p>
-      <div class="filter-bar reveal" id="filterBar">
-        <button class="filter-btn active" data-filter="all">全部</button>
-        <button class="filter-btn" data-filter="大模型">大模型</button>
-        <button class="filter-btn" data-filter="应用">AI 应用</button>
-        <button class="filter-btn" data-filter="infra">Infra</button>
+      <p class="sec-desc reveal">涵盖头部互联网AI部、AI独角兽、AI初创 <br>展示内容基于公开信息，应要求，已脱敏，详情可添加私戳，持续更新。</p>
+      <div class="filter-panel reveal" id="filterPanel">
+        <div class="filter-group">
+          <span class="filter-group-label">按方向</span>
+          <div class="filter-bar" data-type="industry">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="AI算法">AI算法</button>
+            <button class="filter-btn" data-filter="具身算法">具身算法</button>
+            <button class="filter-btn" data-filter="Infra">Infra</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group-label">按地点</span>
+          <div class="filter-bar" data-type="city">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="北京">北京</button>
+            <button class="filter-btn" data-filter="上海">上海</button>
+            <button class="filter-btn" data-filter="杭州">杭州</button>
+            <button class="filter-btn" data-filter="深圳">深圳</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group-label">按公司</span>
+          <div class="filter-bar" data-type="company">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="某头部互联网">某头部互联网</button>
+            <button class="filter-btn" data-filter="某独角兽">某独角兽</button>
+            <button class="filter-btn" data-filter="某初创">某初创</button>
+          </div>
+        </div>
       </div>
       <div class="job-list">
-        <a href="#contact" class="job-row glass reveal" data-industry="大模型">
-          <span class="job-co">某头部互联网 · 大模型事业部</span>
-          <span class="job-role">预训练 / 后训练 / Agentic</span>
-          <span class="job-city">北京 · 杭州</span>
-          <span class="job-arrow">→</span>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 杭州 深圳" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">01</span>某头部互联网-J</span>
+          <span class="job-city">北京 = 上海 &gt; 杭州 = 深圳</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>人才密度高、覆盖RL、Agentic、安全、图像生成、视频生成等</p>
+            <p><strong>Infra：</strong>参与LLM、多模态推理等框架研发</p>
+            <p><strong>非基模：</strong>基模上下游&amp;独立产品，Agentic、后训练算法</p>
+          </div>
         </a>
-        <a href="#contact" class="job-row glass reveal" data-industry="应用">
-          <span class="job-co">某 AI 独角兽 · 前沿研究院</span>
-          <span class="job-role">多模态 / Scaling Law</span>
-          <span class="job-city">北京 · 上海</span>
-          <span class="job-arrow">→</span>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="杭州 北京" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">02</span>某头部互联网-L</span>
+          <span class="job-city">杭州 &gt; 北京</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>agent：Agentic、code算法等</p>
+            <p><strong>Infra：</strong>为内部多个业务部门提供应用研发基础设施</p>
+          </div>
         </a>
-        <a href="#contact" class="job-row glass reveal" data-industry="infra">
-          <span class="job-co">某一线平台 · 基础设施部</span>
-          <span class="job-role">训练框架 / 推理加速 / 算子</span>
-          <span class="job-city">上海 · 深圳</span>
-          <span class="job-arrow">→</span>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法" data-cities="北京 上海" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">03</span>某头部互联网-S</span>
+          <span class="job-city">北京 &gt;&gt;&gt; 上海</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>自研大模型llm基模，覆盖预训练、后训练等核心方向；多模态部独立融资，招多模态理解、生成、3D等</p>
+          </div>
         </a>
-        <a href="#contact" class="job-row glass reveal" data-industry="应用">
-          <span class="job-co">某智能硬件厂商 · 核心产品线</span>
-          <span class="job-role">端侧模型 / 嵌入式算法</span>
-          <span class="job-city">深圳</span>
-          <span class="job-arrow">→</span>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 杭州" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">04</span>某头部互联网-S</span>
+          <span class="job-city">北京 = 上海 &gt; 杭州</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>自研基础模型团队，覆盖LLM预训练、后训练，多模态理解、生成等方向</p>
+            <p><strong>Infra：</strong>覆盖co-design、推理/训练等</p>
+            <p><strong>非基模：</strong>涉及预训练、后训练等方向，参与模型底层技术研发并部署于搜广推等真实业务场景</p>
+          </div>
         </a>
-        <a href="#contact" class="job-row glass reveal" data-industry="infra">
-          <span class="job-co">某云计算大厂 · AI 平台部</span>
-          <span class="job-role">GPU 调度 / ML Platform</span>
-          <span class="job-city">北京</span>
-          <span class="job-arrow">→</span>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 深圳 上海 杭州" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">05</span>某头部互联网-X</span>
+          <span class="job-city">北京 = 深圳 &gt; 上海 &gt; 杭州</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>自研基础模型团队：覆盖LLM预训练、后训练、多模态理解、生成等方向</p>
+            <p><strong>Infra：</strong>涉及LLM&amp;多模态等框架研发</p>
+            <p><strong>非基模：</strong>探索社交、游戏等方向的算法研究与应用</p>
+          </div>
         </a>
-        <a href="#contact" class="job-row glass reveal" data-industry="大模型">
-          <span class="job-co">某内容平台 · 国际化事业部</span>
-          <span class="job-role">推荐大模型 / 搜索算法</span>
-          <span class="job-city">北京 · 新加坡</span>
-          <span class="job-arrow">→</span>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="杭州 北京" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">06</span>某头部互联网-Y</span>
+          <span class="job-city">杭州 &gt; 北京</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>覆盖LLM预训练、后训练、多模态理解等算法</p>
+            <p><strong>Infra：</strong>涉及LLM&amp;多模态等框架研发</p>
+            <p><strong>非基模：</strong>探索金融、医疗等方向的算法研究与应用</p>
+          </div>
+        </a>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 杭州" data-company="某独角兽">
+          <span class="job-co"><span class="job-idx">07</span>某大模型独角兽-K</span>
+          <span class="job-city">北京 = 杭州</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>覆盖LLM预训练、后训练、多模态理解等方向</p>
+            <p><strong>Infra：</strong>推理、训练、算子等</p>
+          </div>
+        </a>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
+          <span class="job-co"><span class="job-idx">08</span>某大模型独角兽-X</span>
+          <span class="job-city">北京 = 上海</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>LLM预训练、后训练、Agent、多模态生成等方向</p>
+            <p><strong>Infra：</strong>推理、训练、调度等</p>
+          </div>
+        </a>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
+          <span class="job-co"><span class="job-idx">09</span>某大模型独角兽-Y</span>
+          <span class="job-city">北京 = 上海</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>LLM预训练、后训练等、Agent等方向</p>
+            <p><strong>Infra：</strong>推理、训练、算子等</p>
+          </div>
+        </a>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 深圳" data-company="某独角兽">
+          <span class="job-co"><span class="job-idx">10</span>某大模型独角兽</span>
+          <span class="job-city">北京 = 上海 = 深圳</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>Agent预训练、后训练、评测等</p>
+            <p><strong>Infra：</strong>推理、训练等</p>
+          </div>
+        </a>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="上海" data-company="某独角兽">
+          <span class="job-co"><span class="job-idx">11</span>某大模型独角兽-L</span>
+          <span class="job-city">上海</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>Agent预训练、后训练、多模态理解、评测等，主攻记忆赛道</p>
+            <p><strong>Infra：</strong>推理、训练、算子等</p>
+          </div>
+        </a>
+        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
+          <span class="job-co"><span class="job-idx">12</span>某大模型独角兽-N</span>
+          <span class="job-city">北京 = 上海</span>
+          <div class="job-role">
+            <p><strong>基模：</strong>多模态数据、预训练、Agent等，主攻垂域</p>
+            <p><strong>Infra：</strong>多模态infra</p>
+          </div>
         </a>
       </div>
+      <p class="job-empty" id="jobEmpty" hidden>暂无完全匹配的岗位，点击卡片或 <a href="#contact">联系我</a> 获取最新机会</p>
     </div>
   </section>
 
@@ -174,11 +288,12 @@
           <span class="term-title">liupu@lulu — zsh</span>
         </div>
 <pre class="term-body"><code><span class="c-dim">$</span> whoami
-<span class="c-str">"AI 人才连接者 · 10 年寻访经验"</span>
+<span class="c-str">"AI 人才连接者 · 怎么这么年轻，以为年龄很大"</span>
 <span class="c-dim">$</span> cat methodology.txt
-<span class="c-key">1.</span> 深度理解业务，而不是转发 JD
-<span class="c-key">2.</span> Mapping 驱动，定向触达被动候选人
-<span class="c-key">3.</span> 诚实匹配，不夸大、不保 Offer
+<span class="c-key">1.</span> 尝试理解业务，不是纯转发JD
+<span class="c-key">2.</span> Mapping驱动，定向触达被动候选人
+<span class="c-key">3.</span> 诚实匹配，不夸大、不保Offer
+<span class="c-key">4.</span> 理解诉求，不功利不硬塞，简历仅经授权推荐
 <span class="c-dim">$</span> <span class="cursor">▊</span></code></pre>
       </div>
     </div>
@@ -190,17 +305,48 @@
       <h2 class="sec-title reveal">开启一次对话</h2>
       <div class="contact-card glass reveal">
         <img class="contact-lulu" src="assets/lulu-cut.png" alt="">
-        <p class="contact-lead">无论是招聘需求、看机会，还是聊聊行业——<br>随时找我。</p>
+        <p class="contact-lead">无论是沟通行业八卦、看机会、闲聊，都欢迎交流。</p>
         <div class="contact-actions">
-          <a class="btn-primary" href="mailto:liupu@example.com">liupu@example.com</a>
-          <a class="btn-ghost" href="https://github.com/Lpure2000" target="_blank" rel="noopener">GitHub / Lpure2000</a>
+          <a class="btn-ghost" href="mailto:lpureliu@163.com">lpureliu@163.com</a>
+          <button class="btn-ghost" data-copy-wechat type="button">复制微信号：lpureliu</button>
         </div>
-        <ul class="contact-meta">
-          <li><span>WECHAT</span><strong>your-wechat-id</strong></li>
-          <li><span>PHONE</span><strong>138-0000-0000</strong></li>
-          <li><span>BASE</span><strong>北京 · 上海 · 杭州 · 深圳</strong></li>
-        </ul>
-        <p class="contact-note">// 简历仅经授权推荐 · 客户与候选人信息均已脱敏</p>
+        <div class="chat-panel" id="chatPanel">
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+          <form class="chat-form" id="chatForm">
+            <div class="chat-input-row">
+              <input type="text" id="chatInput" placeholder="不加微信也没关系哦，可直接在这进行私密沟通，欢迎交流&amp;批评指正。" maxlength="500" required autocomplete="off" aria-label="私密留言">
+              <button type="submit" class="chat-send">发送</button>
+            </div>
+          </form>
+          <p class="chat-hint">// 留言发送后在此显示，内容仅沟通的双方可见（当前为本地预览）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="widgets-section">
+    <div class="container">
+      <div class="glass widget-card map-card reveal">
+        <div class="widget-head">
+          <span class="widget-title"><span class="pulse-dot"></span>VISITOR MAP · 浏览分布</span>
+          <span class="widget-status" id="statsStatus">连接中…</span>
+        </div>
+        <div class="map-summary">
+          <div class="map-stat">
+            <span class="map-stat-label"><i class="dot dot-domestic"></i>国内浏览</span>
+            <strong id="statDomesticPct">–</strong>
+          </div>
+          <div class="map-stat">
+            <span class="map-stat-label"><i class="dot dot-overseas"></i>国外浏览</span>
+            <strong id="statOverseasPct">–</strong>
+          </div>
+          <div class="map-stat">
+            <span class="map-stat-label">总浏览数</span>
+            <strong id="statTotal">–</strong>
+          </div>
+        </div>
+        <div class="map-stage" id="mapStage" aria-label="访问地域分布地图"></div>
+        <p class="stats-note">// 基于访问 IP 归属地生成 · 立体光束高度随地区访问量变化</p>
       </div>
     </div>
   </section>
@@ -213,6 +359,7 @@
 
   </div><!-- /page -->
 
-  <script src="script.js"></script>
+  <script src="script.js?v=8"></script>
+  <script src="widgets.js?v=13"></script>
 </body>
 </html>

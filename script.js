@@ -1,22 +1,64 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 窄屏整体等比缩放（页面按 1080px 桌面宽度排版，手机上也呈现同一效果）
+  // 窄屏整体等比缩放（页面按 1080px 桌面宽度排版，窄屏预留左右边距）
   const page = document.getElementById('page');
   const fitPage = () => {
-    page.style.zoom = Math.min(1, document.documentElement.clientWidth / 1080);
+    const w = document.documentElement.clientWidth;
+    page.style.zoom = Math.min(1, w < 768 ? Math.max(0, w - 36) / 1080 : w / 1080);
   };
   fitPage();
   window.addEventListener('resize', fitPage);
 
-  // 岗位筛选
-  const filterBar = document.getElementById('filterBar');
-  const rows = document.querySelectorAll('.job-row');
-  filterBar.addEventListener('click', e => {
-    const btn = e.target.closest('.filter-btn');
-    if (!btn) return;
-    filterBar.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    rows.forEach(r => r.classList.toggle('hide', f !== 'all' && r.dataset.industry !== f));
+  // 岗位筛选（方向 + 地点 + 公司三维度组合）
+  const filterBars = document.querySelectorAll('.filter-bar');
+  const rows = document.querySelectorAll('.job-card');
+  const jobEmpty = document.getElementById('jobEmpty');
+  const activeFilters = { industry: 'all', city: 'all', company: 'all' };
+
+  const setFilter = (type, value) => {
+    if (!(type in activeFilters)) return;
+    activeFilters[type] = value;
+    const bar = document.querySelector(`.filter-bar[data-type="${type}"]`);
+    if (bar) {
+      bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === value));
+    }
+    let visible = 0;
+    rows.forEach(r => {
+      const matchIndustry = activeFilters.industry === 'all' || (r.dataset.industry || '').split(/\s+/).includes(activeFilters.industry);
+      const matchCity = activeFilters.city === 'all' || (r.dataset.cities || '').split(/\s+/).includes(activeFilters.city);
+      const matchCompany = activeFilters.company === 'all' || r.dataset.company === activeFilters.company;
+      const show = matchIndustry && matchCity && matchCompany;
+      r.classList.toggle('hide', !show);
+      if (show) visible++;
+    });
+    if (jobEmpty) jobEmpty.hidden = visible > 0;
+  };
+
+  // 统计各筛选项对应的职位数量
+  filterBars.forEach(bar => {
+    const dataKey = bar.dataset.type === 'city' ? 'cities' : bar.dataset.type;
+    bar.querySelectorAll('.filter-btn').forEach(btn => {
+      const val = btn.dataset.filter;
+      const count = val === 'all'
+        ? rows.length
+        : Array.from(rows).filter(r => (r.dataset[dataKey] || '').split(/\s+/).includes(val)).length;
+      const badge = document.createElement('span');
+      badge.className = 'filter-count';
+      badge.textContent = count;
+      btn.appendChild(badge);
+    });
+  });
+
+  filterBars.forEach(bar => {
+    bar.addEventListener('click', e => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      setFilter(bar.dataset.type, btn.dataset.filter);
+    });
+  });
+
+  // 首屏方向标签：跳转至在招方向并应用对应方向筛选
+  document.querySelectorAll('.hero-tag').forEach(tag => {
+    tag.addEventListener('click', () => setFilter('industry', tag.dataset.industry));
   });
 
   // 滚动渐显
@@ -80,26 +122,117 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 微信复制
-  const wechatBtn = document.getElementById('wechatCopy');
   const toast = document.createElement('span');
   toast.className = 'copy-toast';
   toast.textContent = '已复制微信号：lpureliu';
   document.body.appendChild(toast);
   let toastTimer;
-  wechatBtn.addEventListener('click', async () => {
-    const id = 'lpureliu';
+  document.querySelectorAll('[data-copy-wechat]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = 'lpureliu';
+      try {
+        await navigator.clipboard.writeText(id);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = id;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    });
+  });
+
+  // 私密留言对话（当前为本地预览模式，接入后端后替换为私密会话 API）
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatCapsule = document.getElementById('chatCapsule');
+  const fcPop = document.getElementById('fcPop');
+  const fcForm = document.getElementById('fcForm');
+  const fcInput = document.getElementById('fcInput');
+  const fcMsgs = document.getElementById('fcMsgs');
+  const CHAT_KEY = 'lulu_private_thread_demo';
+
+  const loadThread = () => {
     try {
-      await navigator.clipboard.writeText(id);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = id;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+      const saved = JSON.parse(localStorage.getItem(CHAT_KEY) || 'null');
+      if (saved && Array.isArray(saved.messages)) return saved;
+    } catch {}
+    return { token: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), messages: [] };
+  };
+
+  const thread = loadThread();
+  const saveThread = () => localStorage.setItem(CHAT_KEY, JSON.stringify(thread));
+
+  const renderInto = (container) => {
+    container.innerHTML = '';
+    thread.messages.forEach(m => {
+      const wrap = document.createElement('div');
+      wrap.className = `chat-msg ${m.from === 'me' ? 'from-me' : 'from-lulu'}`;
+      const bubble = document.createElement('div');
+      bubble.className = 'chat-bubble';
+      bubble.textContent = m.text;
+      wrap.appendChild(bubble);
+      container.appendChild(wrap);
+    });
+    container.scrollTop = container.scrollHeight;
+  };
+
+  const renderThread = () => {
+    renderInto(chatMessages);
+    renderInto(fcMsgs);
+  };
+  renderThread();
+
+  const addMessage = (text) => {
+    thread.messages.push({ from: 'me', text, time: Date.now() });
+    saveThread();
+    renderThread();
+  };
+
+  chatForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = chatInput.value.trim();
+    if (!text) return;
+    addMessage(text);
+    chatInput.value = '';
+    chatInput.focus();
+  });
+
+  // 右下角“随时交流”胶囊
+  const setPopOpen = (open) => {
+    fcPop.hidden = !open;
+    chatCapsule.setAttribute('aria-expanded', String(open));
+    if (open) {
+      renderInto(fcMsgs);
+      fcInput.focus();
     }
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  };
+  chatCapsule.addEventListener('click', () => setPopOpen(fcPop.hidden));
+  document.getElementById('fcClose').addEventListener('click', () => setPopOpen(false));
+
+  const chatToast = document.createElement('div');
+  chatToast.className = 'chat-toast';
+  chatToast.innerHTML = '留言已发送，<strong>详情见 04 CONTACT</strong>';
+  document.body.appendChild(chatToast);
+  let chatToastTimer;
+  chatToast.addEventListener('click', () => {
+    chatToast.classList.remove('show');
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  fcForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = fcInput.value.trim();
+    if (!text) return;
+    addMessage(text);
+    fcInput.value = '';
+    chatToast.classList.add('show');
+    clearTimeout(chatToastTimer);
+    chatToastTimer = setTimeout(() => chatToast.classList.remove('show'), 3200);
   });
 });

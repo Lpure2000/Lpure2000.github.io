@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>私密会话管理 · Lpure</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Space Grotesk", -apple-system, "PingFang SC", sans-serif;
+      background: #0b0d14; color: #ece9e4; min-height: 100vh; padding: 28px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { font-size: 22px; margin-bottom: 18px; }
+    h1 span { color: #ff9a3d; }
+    .panel { background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09); border-radius: 16px; padding: 18px; }
+    .login { max-width: 420px; margin: 80px auto; display: flex; flex-direction: column; gap: 12px; }
+    input, textarea, button { font: inherit; }
+    input, textarea {
+      width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+      color: #ece9e4; border-radius: 10px; padding: 11px 14px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: rgba(255,201,60,.5); }
+    button {
+      background: linear-gradient(120deg, #ffc93c, #ff9a3d); color: #1a1208; font-weight: 700;
+      border: none; border-radius: 10px; padding: 11px 20px; cursor: pointer;
+    }
+    .err { color: #ff9ebb; font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; height: calc(100vh - 110px); }
+    .threads { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .thread-item { padding: 12px 14px; border-radius: 12px; cursor: pointer; border: 1px solid transparent; }
+    .thread-item:hover, .thread-item.active { background: rgba(255,255,255,.06); border-color: rgba(255,201,60,.3); }
+    .thread-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .badge { background: #ff9a3d; color: #1a1208; font-size: 11px; border-radius: 99px; padding: 1px 7px; }
+    .thread-last { font-size: 12px; color: #9b97a6; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thread-contact { font-size: 11px; color: #ffc93c; margin-top: 3px; }
+    .chat { display: flex; flex-direction: column; }
+    .msgs { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 0 16px; }
+    .msg { max-width: 75%; padding: 10px 14px; border-radius: 13px; font-size: 14px; line-height: 1.6; word-break: break-word; }
+    .msg.visitor { align-self: flex-start; background: rgba(255,255,255,.07); border-top-left-radius: 4px; }
+    .msg.owner { align-self: flex-end; background: linear-gradient(135deg, #ffd76e, #ff9a3d); color: #1a1208; border-top-right-radius: 4px; }
+    .reply { display: flex; gap: 10px; border-top: 1px solid rgba(255,255,255,.09); padding-top: 14px; }
+    .reply textarea { resize: none; height: 48px; }
+    .reply button { flex: none; padding: 0 22px; }
+    .empty { color: #6d6a78; text-align: center; margin: auto; font-size: 14px; }
+    @media (max-width: 720px) { .layout { grid-template-columns: 1fr; height: auto; } .threads { max-height: 220px; } .chat { min-height: 420px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Lpure · <span>私密会话管理</span></h1>
+    <div class="panel login" id="loginBox">
+      <input type="password" id="tokenInput" placeholder="输入管理密钥（ADMIN_TOKEN）" autocomplete="current-password">
+      <button id="loginBtn">进入管理台</button>
+      <p class="err" id="loginErr"></p>
+    </div>
+    <div class="layout" id="mainBox" hidden>
+      <div class="panel threads" id="threadList"></div>
+      <div class="panel chat">
+        <div class="msgs" id="msgList"><p class="empty">选择左侧会话查看并回复</p></div>
+        <form class="reply" id="replyForm">
+          <textarea id="replyInput" placeholder="输入回复内容…" required></textarea>
+          <button type="submit">回复</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    const API = localStorage.getItem('lulu_chat_api') || '';
+    let token = sessionStorage.getItem('lulu_admin_token') || '';
+    let activeId = null;
+    const $ = id => document.getElementById(id);
+
+    async function api(path, options = {}) {
+      const res = await fetch(API + path, {
+        ...options,
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token, ...(options.headers || {}) }
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || '请求失败');
+      return data;
+    }
+
+    async function loadThreads() {
+      const { threads } = await api('/api/admin/threads');
+      $('threadList').innerHTML = '';
+      threads.forEach(t => {
+        const el = document.createElement('div');
+        el.className = 'thread-item' + (t.id === activeId ? ' active' : '');
+        el.innerHTML = `
+          <div class="thread-top"><span>${escapeHtml(t.nickname || '访客 ' + t.id.slice(0, 6))}</span>${t.unread ? `<span class="badge">${t.unread}</span>` : ''}</div>
+          ${t.contact ? `<div class="thread-contact">${escapeHtml(t.contact)}</div>` : ''}
+          <div class="thread-last">${escapeHtml(t.last_message || '')}</div>`;
+        el.onclick = () => { activeId = t.id; loadThreads(); loadMessages(); };
+        $('threadList').appendChild(el);
+      });
+    }
+
+    async function loadMessages() {
+      if (!activeId) return;
+      const { messages } = await api(`/api/admin/threads/${activeId}/messages`);
+      $('msgList').innerHTML = '';
+      messages.forEach(m => {
+        const el = document.createElement('div');
+        el.className = `msg ${m.sender}`;
+        el.textContent = m.body;
+        $('msgList').appendChild(el);
+      });
+      $('msgList').scrollTop = $('msgList').scrollHeight;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function enter() {
+      try {
+        await loadThreads();
+        sessionStorage.setItem('lulu_admin_token', token);
+        $('loginBox').hidden = true;
+        $('mainBox').hidden = false;
+        setInterval(() => { loadThreads(); if (activeId) loadMessages(); }, 10000);
+      } catch (e) { $('loginErr').textContent = e.message; }
+    }
+
+    $('loginBtn').onclick = () => { token = $('tokenInput').value.trim(); enter(); };
+    $('replyForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!activeId) return;
+      const body = $('replyInput').value.trim();
+      if (!body) return;
+      await api(`/api/admin/threads/${activeId}/messages`, { method: 'POST', body: JSON.stringify({ body }) });
+      $('replyInput').value = '';
+      await loadMessages();
+      await loadThreads();
+    };
+    if (token) enter();
+  </script>
+</body>
+</html>
