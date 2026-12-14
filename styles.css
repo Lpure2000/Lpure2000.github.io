@@ -419,7 +419,7 @@ a.hero-tag:hover {
 }
 .job-list {
   margin-top: 22px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
 }
 .job-card {
   position: relative; overflow: hidden;
@@ -566,16 +566,23 @@ a.hero-tag:hover {
   cursor: pointer; transition: opacity .25s, transform .25s;
 }
 .chat-send:hover { transform: translateY(-1px); }
-.chat-hint {
-  padding: 0 14px 10px; margin: 0;
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.3px; color: var(--dim);
+.chat-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 14px 10px;
 }
+.chat-hint { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.3px; color: var(--dim); }
+.chat-new-link {
+  flex: none; background: none; border: none; padding: 0;
+  font-size: 11px; color: var(--orange); cursor: pointer;
+}
+.chat-new-link:hover { text-decoration: underline; }
 /* ===== 右下角“随时交流”悬浮胶囊 ===== */
 .float-chat {
   position: fixed; bottom: 24px; right: 24px; z-index: 60;
   display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
 }
 .chat-capsule {
+  position: relative;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 13px 22px; border: none; border-radius: 999px;
   background: var(--grad); color: #1a1208;
@@ -606,11 +613,24 @@ a.hero-tag:hover {
   padding: 13px 16px; border-bottom: 1px solid var(--line);
   font-size: 14px; font-weight: 700;
 }
+.fc-pop-actions { display: flex; align-items: center; gap: 10px; }
 .fc-pop-head button {
   background: none; border: none; color: var(--dim);
   font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px;
 }
 .fc-pop-head button:hover { color: var(--ink); }
+.fc-pop-head .fc-new {
+  font-size: 11px; color: var(--orange);
+  border: 1px solid rgba(255, 154, 61, 0.35); border-radius: 999px; padding: 3px 9px;
+}
+.capsule-badge {
+  position: absolute; top: -6px; right: -4px;
+  min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+  background: #ff5b7f; color: #fff; font-size: 11px; font-weight: 700; line-height: 19px;
+  text-align: center; box-shadow: 0 0 0 3px rgba(11, 13, 20, 0.85), 0 0 12px rgba(255, 91, 127, 0.6);
+  animation: badge-pop .35s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+@keyframes badge-pop { from { transform: scale(0); } to { transform: scale(1); } }
 .fc-pop-msgs {
   display: flex; flex-direction: column; gap: 8px;
   padding: 14px 14px 6px; max-height: 220px; min-height: 90px; overflow-y: auto;
@@ -644,13 +664,16 @@ a.hero-tag:hover {
 }
 .chat-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; cursor: pointer; }
 .chat-toast strong { color: #ffe08a; }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .float-chat {
-    bottom: 14px; right: auto; left: 50%; transform: translateX(-50%);
+    bottom: 20px; right: auto; left: 50%;
+    transform: translateX(-50%) scale(var(--ui-scale, 1));
+    transform-origin: bottom center;
     align-items: center;
   }
-  .chat-capsule { padding: 11px 18px; font-size: 13px; }
-  .fc-pop { width: min(300px, 82vw); }
+  .float-chat:has(.fc-pop:not([hidden])) {
+    transform: translateX(-50%) scale(max(var(--ui-scale, 1), 0.8));
+  }
 }
 
 /* ===== 悬浮时钟 & 访问统计插件 ===== */
@@ -695,15 +718,13 @@ a.hero-tag:hover {
   50%, 95% { opacity: 0.25; }
   100% { opacity: 1; }
 }
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .float-clock {
-    top: 10px; right: auto; left: 50%; transform: translateX(-50%);
-    gap: 8px; padding: 6px 12px; white-space: nowrap;
+    top: 12px; right: auto; left: 50%;
+    transform: translateX(-50%) scale(var(--ui-scale, 1));
+    transform-origin: top center;
   }
-  .float-clock:hover { transform: translateX(-50%); }
-  .fc-cal { padding: 3px 7px; font-size: 11px; }
-  .fc-week { font-size: 11px; gap: 5px; }
-  .fc-time { font-size: 15px; }
+  .float-clock:hover { transform: translateX(-50%) scale(var(--ui-scale, 1)); }
 }
 
 .widgets-section { padding: 10px 0 80px; }

@@ -71,6 +71,8 @@
     const API = 'https://lulu-chat.lpureliu.workers.dev';
     let token = sessionStorage.getItem('lulu_admin_token') || '';
     let activeId = null;
+    let lastUnreadTotal = -1;
+    let titleTimer = null;
     const $ = id => document.getElementById(id);
 
     async function api(path, options = {}) {
@@ -83,8 +85,46 @@
       return data;
     }
 
+    let adminAudio = null;
+    function notifyOwner(unread, latest) {
+      try {
+        adminAudio = adminAudio || new (window.AudioContext || window.webkitAudioContext)();
+        if (adminAudio.state === 'suspended') adminAudio.resume();
+        [523, 659, 784].forEach((freq, i) => {
+          const osc = adminAudio.createOscillator();
+          const gain = adminAudio.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          const t = adminAudio.currentTime + i * 0.11;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+          osc.connect(gain).connect(adminAudio.destination);
+          osc.start(t);
+          osc.stop(t + 0.36);
+        });
+      } catch {}
+      clearInterval(titleTimer);
+      let flip = false;
+      titleTimer = setInterval(() => {
+        flip = !flip;
+        document.title = flip ? `（${unread} 条新留言）私密会话管理` : '私密会话管理 · Lpure';
+      }, 900);
+      setTimeout(() => { clearInterval(titleTimer); document.title = '私密会话管理 · Lpure'; }, 15000);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(`收到 ${unread} 条新留言`, { body: latest || '点击查看人选留言', icon: 'assets/favicon.png' });
+      }
+    }
+
     async function loadThreads() {
       const { threads } = await api('/api/admin/threads');
+      const unreadTotal = threads.reduce((s, t) => s + (t.unread || 0), 0);
+      if (lastUnreadTotal >= 0 && unreadTotal > lastUnreadTotal) {
+        const latest = threads.find(t => t.unread > 0);
+        notifyOwner(unreadTotal, latest ? latest.last_message : '');
+      }
+      lastUnreadTotal = unreadTotal;
+      document.title = unreadTotal > 0 ? `（${unreadTotal} 条未读）私密会话管理` : '私密会话管理 · Lpure';
       $('threadList').innerHTML = '';
       threads.forEach(t => {
         const el = document.createElement('div');
@@ -121,7 +161,8 @@
         sessionStorage.setItem('lulu_admin_token', token);
         $('loginBox').hidden = true;
         $('mainBox').hidden = false;
-        setInterval(() => { loadThreads(); if (activeId) loadMessages(); }, 10000);
+        if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission();
+        setInterval(() => { loadThreads(); if (activeId) loadMessages(); }, 5000);
       } catch (e) { $('loginErr').textContent = e.message; }
     }
 

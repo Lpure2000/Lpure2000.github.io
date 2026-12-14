@@ -1,9 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 窄屏整体等比缩放（页面按 1080px 桌面宽度排版，窄屏预留左右边距）
+  // 窄屏整体等比缩放（页面按 1080px 桌面宽度排版，悬浮组件共用同一缩放系数）
   const page = document.getElementById('page');
   const fitPage = () => {
     const w = document.documentElement.clientWidth;
-    page.style.zoom = Math.min(1, w < 768 ? Math.max(0, w - 36) / 1080 : w / 1080);
+    const scale = Math.min(1, w < 768 ? Math.max(0, w - 36) / 1080 : w / 1080);
+    page.style.zoom = scale;
+    document.documentElement.style.setProperty('--ui-scale', scale);
   };
   fitPage();
   window.addEventListener('resize', fitPage);
@@ -166,8 +168,37 @@ document.addEventListener('DOMContentLoaded', () => {
     return { threadId: null, token: null, messages: [] };
   };
 
-  const thread = loadThread();
+  let thread = loadThread();
   const saveThread = () => localStorage.setItem(CHAT_KEY, JSON.stringify(thread));
+  const capsuleBadge = document.getElementById('capsuleBadge');
+
+  const updateBadge = () => {
+    const n = thread.unread || 0;
+    capsuleBadge.hidden = n <= 0;
+    capsuleBadge.textContent = n > 99 ? '99+' : n;
+  };
+  updateBadge();
+
+  let audioCtx = null;
+  const playChime = () => {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      [660, 880].forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const t = audioCtx.currentTime + i * 0.12;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.4);
+      });
+    } catch {}
+  };
 
   const renderInto = (container) => {
     container.innerHTML = '';
@@ -189,23 +220,44 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   renderThread();
 
-  const syncThread = async () => {
+  const markRead = () => {
+    thread.ownerSeenCount = thread.messages.filter(m => m.from === 'lulu').length;
+    thread.unread = 0;
+    saveThread();
+    updateBadge();
+  };
+
+  const syncThread = async (notify = true) => {
     if (!thread.threadId || !thread.token) return;
     try {
       const res = await fetch(`${CHAT_API}/api/threads/${thread.threadId}/messages?token=${encodeURIComponent(thread.token)}`);
       if (!res.ok) return;
       const data = await res.json();
+      const prevOwnerCount = thread.ownerSeenCount || 0;
       thread.messages = (data.messages || []).map(m => ({
         from: m.sender === 'visitor' ? 'me' : 'lulu',
         text: m.body,
         time: m.created_at
       }));
-      saveThread();
+      const ownerMsgs = thread.messages.filter(m => m.from === 'lulu');
+      const isOpen = !fcPop.hidden;
+      if (isOpen) {
+        markRead();
+      } else if (notify && ownerMsgs.length > prevOwnerCount) {
+        thread.unread = ownerMsgs.length - prevOwnerCount;
+        saveThread();
+        updateBadge();
+        playChime();
+        const latest = ownerMsgs[ownerMsgs.length - 1];
+        showChatToast(`Lpure 回复了你：<strong>${latest.text.slice(0, 24)}${latest.text.length > 24 ? '…' : ''}</strong>`, 'open');
+      } else {
+        saveThread();
+      }
       renderThread();
     } catch {}
   };
-  syncThread();
-  setInterval(syncThread, 10000);
+  syncThread(false);
+  setInterval(() => syncThread(true), 6000);
 
   const sendMessage = async (text, btn) => {
     btn.disabled = true;
@@ -225,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify({ token: thread.token, body: text })
       });
       if (!r.ok) throw new Error('send failed');
-      await syncThread();
+      await syncThread(false);
       return true;
     } catch {
       return false;
@@ -242,14 +294,16 @@ document.addEventListener('DOMContentLoaded', () => {
     chatToast.classList.remove('show');
     if (chatToast.dataset.goto === 'contact') {
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    } else if (chatToast.dataset.goto === 'open') {
+      setPopOpen(true);
     }
   });
-  const showChatToast = (html, gotoContact = false) => {
+  var showChatToast = (html, goto = '') => {
     chatToast.innerHTML = html;
-    chatToast.dataset.goto = gotoContact ? 'contact' : '';
+    chatToast.dataset.goto = goto;
     chatToast.classList.add('show');
     clearTimeout(chatToastTimer);
-    chatToastTimer = setTimeout(() => chatToast.classList.remove('show'), 3600);
+    chatToastTimer = setTimeout(() => chatToast.classList.remove('show'), 4200);
   };
 
   chatForm.addEventListener('submit', async e => {
@@ -269,12 +323,24 @@ document.addEventListener('DOMContentLoaded', () => {
     fcPop.hidden = !open;
     chatCapsule.setAttribute('aria-expanded', String(open));
     if (open) {
-      syncThread();
+      markRead();
+      syncThread(false);
       fcInput.focus();
     }
   };
   chatCapsule.addEventListener('click', () => setPopOpen(fcPop.hidden));
   document.getElementById('fcClose').addEventListener('click', () => setPopOpen(false));
+
+  const resetThread = () => {
+    if (thread.messages.length && !confirm('开启新对话后，将开始一个全新的私密会话（不影响你此前已发送的留言）。确定继续吗？')) return;
+    thread = { threadId: null, token: null, messages: [], ownerSeenCount: 0, unread: 0 };
+    saveThread();
+    renderThread();
+    updateBadge();
+    setPopOpen(true);
+  };
+  document.getElementById('fcNew').addEventListener('click', resetThread);
+  document.getElementById('contactNew').addEventListener('click', resetThread);
 
   fcForm.addEventListener('submit', async e => {
     e.preventDefault();
