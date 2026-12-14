@@ -146,7 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 私密留言对话（当前为本地预览模式，接入后端后替换为私密会话 API）
+  // 私密留言对话（Cloudflare Workers + D1，凭专属会话密钥双向读写）
+  const CHAT_API = 'https://lulu-chat.lpureliu.workers.dev';
+  const CHAT_KEY = 'lulu_private_thread_v1';
   const chatForm = document.getElementById('chatForm');
   const chatInput = document.getElementById('chatInput');
   const chatMessages = document.getElementById('chatMessages');
@@ -155,14 +157,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const fcForm = document.getElementById('fcForm');
   const fcInput = document.getElementById('fcInput');
   const fcMsgs = document.getElementById('fcMsgs');
-  const CHAT_KEY = 'lulu_private_thread_demo';
 
   const loadThread = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(CHAT_KEY) || 'null');
       if (saved && Array.isArray(saved.messages)) return saved;
     } catch {}
-    return { token: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), messages: [] };
+    return { threadId: null, token: null, messages: [] };
   };
 
   const thread = loadThread();
@@ -188,51 +189,103 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   renderThread();
 
-  const addMessage = (text) => {
-    thread.messages.push({ from: 'me', text, time: Date.now() });
-    saveThread();
-    renderThread();
+  const syncThread = async () => {
+    if (!thread.threadId || !thread.token) return;
+    try {
+      const res = await fetch(`${CHAT_API}/api/threads/${thread.threadId}/messages?token=${encodeURIComponent(thread.token)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      thread.messages = (data.messages || []).map(m => ({
+        from: m.sender === 'visitor' ? 'me' : 'lulu',
+        text: m.body,
+        time: m.created_at
+      }));
+      saveThread();
+      renderThread();
+    } catch {}
+  };
+  syncThread();
+  setInterval(syncThread, 10000);
+
+  const sendMessage = async (text, btn) => {
+    btn.disabled = true;
+    try {
+      if (!thread.threadId) {
+        const r = await fetch(`${CHAT_API}/api/threads`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({})
+        });
+        if (!r.ok) throw new Error('create failed');
+        const t = await r.json();
+        thread.threadId = t.threadId;
+        thread.token = t.token;
+        saveThread();
+      }
+      const r = await fetch(`${CHAT_API}/api/threads/${thread.threadId}/messages`, {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ token: thread.token, body: text })
+      });
+      if (!r.ok) throw new Error('send failed');
+      await syncThread();
+      return true;
+    } catch {
+      return false;
+    } finally {
+      btn.disabled = false;
+    }
   };
 
-  chatForm.addEventListener('submit', e => {
+  const chatToast = document.createElement('div');
+  chatToast.className = 'chat-toast';
+  document.body.appendChild(chatToast);
+  let chatToastTimer;
+  chatToast.addEventListener('click', () => {
+    chatToast.classList.remove('show');
+    if (chatToast.dataset.goto === 'contact') {
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+  const showChatToast = (html, gotoContact = false) => {
+    chatToast.innerHTML = html;
+    chatToast.dataset.goto = gotoContact ? 'contact' : '';
+    chatToast.classList.add('show');
+    clearTimeout(chatToastTimer);
+    chatToastTimer = setTimeout(() => chatToast.classList.remove('show'), 3600);
+  };
+
+  chatForm.addEventListener('submit', async e => {
     e.preventDefault();
     const text = chatInput.value.trim();
     if (!text) return;
-    addMessage(text);
-    chatInput.value = '';
-    chatInput.focus();
+    const ok = await sendMessage(text, chatForm.querySelector('button'));
+    if (ok) {
+      chatInput.value = '';
+      chatInput.focus();
+    } else {
+      showChatToast('发送失败，请稍后重试');
+    }
   });
 
-  // 右下角“随时交流”胶囊
   const setPopOpen = (open) => {
     fcPop.hidden = !open;
     chatCapsule.setAttribute('aria-expanded', String(open));
     if (open) {
-      renderInto(fcMsgs);
+      syncThread();
       fcInput.focus();
     }
   };
   chatCapsule.addEventListener('click', () => setPopOpen(fcPop.hidden));
   document.getElementById('fcClose').addEventListener('click', () => setPopOpen(false));
 
-  const chatToast = document.createElement('div');
-  chatToast.className = 'chat-toast';
-  chatToast.innerHTML = '留言已发送，<strong>详情见 04 CONTACT</strong>';
-  document.body.appendChild(chatToast);
-  let chatToastTimer;
-  chatToast.addEventListener('click', () => {
-    chatToast.classList.remove('show');
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  });
-
-  fcForm.addEventListener('submit', e => {
+  fcForm.addEventListener('submit', async e => {
     e.preventDefault();
     const text = fcInput.value.trim();
     if (!text) return;
-    addMessage(text);
-    fcInput.value = '';
-    chatToast.classList.add('show');
-    clearTimeout(chatToastTimer);
-    chatToastTimer = setTimeout(() => chatToast.classList.remove('show'), 3200);
+    const ok = await sendMessage(text, fcForm.querySelector('button'));
+    if (ok) {
+      fcInput.value = '';
+      showChatToast('留言已发送，<strong>详情见 04 CONTACT</strong>', true);
+    } else {
+      showChatToast('发送失败，请稍后重试');
+    }
   });
 });
