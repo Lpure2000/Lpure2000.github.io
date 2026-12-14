@@ -259,10 +259,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sendMessage = async (text, btn) => {
     btn.disabled = true;
+    const originalLabel = btn.textContent;
+    btn.textContent = '发送中…';
     try {
       if (!thread.threadId) {
         const r = await fetch(`${CHAT_API}/api/threads`, {
-          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({})
+          method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({}),
+          signal: AbortSignal.timeout(12000)
         });
         if (!r.ok) throw new Error('create failed');
         const t = await r.json();
@@ -272,7 +275,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const r = await fetch(`${CHAT_API}/api/threads/${thread.threadId}/messages`, {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ token: thread.token, body: text })
+        body: JSON.stringify({ token: thread.token, body: text }),
+        signal: AbortSignal.timeout(12000)
       });
       if (!r.ok) throw new Error('send failed');
       await syncThread(false);
@@ -281,6 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return false;
     } finally {
       btn.disabled = false;
+      btn.textContent = originalLabel;
     }
   };
 
@@ -312,8 +317,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (ok) {
       chatInput.value = '';
       chatInput.focus();
+      showChatToast('留言已发送，Lpure 回复后会在此提醒你');
     } else {
-      showChatToast('发送失败，请稍后重试');
+      showChatToast('发送失败：当前网络无法连接对话服务，请稍后重试');
     }
   });
 
@@ -328,17 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   chatCapsule.addEventListener('click', () => setPopOpen(fcPop.hidden));
   document.getElementById('fcClose').addEventListener('click', () => setPopOpen(false));
-
-  const resetThread = () => {
-    if (thread.messages.length && !confirm('开启新对话后，将开始一个全新的私密会话（不影响你此前已发送的留言）。确定继续吗？')) return;
-    thread = { threadId: null, token: null, messages: [], ownerSeenCount: 0, unread: 0 };
-    saveThread();
-    renderThread();
-    updateBadge();
-    setPopOpen(true);
-  };
-  document.getElementById('fcNew').addEventListener('click', resetThread);
-  document.getElementById('contactNew').addEventListener('click', resetThread);
 
   fcForm.addEventListener('submit', async e => {
     e.preventDefault();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lpure'小噜 · AI 人才连接者</title>
   <meta name="description" content="AI 时代的中高端人才寻访：大模型、算法工程、产品与运营方向的定向寻访与岗位地图。">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,20 +15,11 @@
 
   <div class="aurora" aria-hidden="true"></div>
 
-  <div class="float-clock" id="floatClock" aria-label="实时日历与时间">
-    <div class="fc-cal"><span class="fc-cal-month" id="fcMonth"></span><span id="fcDay"></span><span class="fc-cal-day-unit">日</span></div>
-    <span class="fc-week"><span class="pulse-dot"></span><span id="fcWeek"></span></span>
-    <span class="fc-time" id="fcTime"></span>
-  </div>
-
   <div class="float-chat" id="floatChat">
     <div class="fc-pop" id="fcPop" hidden>
       <div class="fc-pop-head">
         <span>随时交流</span>
-        <div class="fc-pop-actions">
-          <button type="button" class="fc-new" id="fcNew" title="开启新的私密对话">新对话</button>
-          <button type="button" id="fcClose" aria-label="收起对话窗">×</button>
-        </div>
+        <button type="button" id="fcClose" aria-label="收起对话窗">×</button>
       </div>
       <div class="fc-pop-msgs" id="fcMsgs" aria-live="polite"></div>
       <form class="fc-pop-form" id="fcForm">
@@ -49,7 +40,7 @@
     <div class="container hero-inner">
       <div class="hero-text">
         <div class="hero-lulu-wrap">
-          <img class="hero-lulu" id="heroLulu" src="assets/lulu-cut.png" alt="噜噜">
+          <img class="hero-lulu" id="heroLulu" src="assets/lulu-cut.png" alt="噜噜" fetchpriority="high" decoding="async">
         </div>
         <div class="hero-stack">
           <p class="eyebrow"><span class="pulse-dot"></span>AI TALENT PARTNER · ONLINE</p>
@@ -145,7 +136,7 @@
     <div class="container">
       <p class="sec-index reveal"><img class="sec-lulu" style="--d:.6s" src="assets/lulu-cut.png" alt="">02 / OPEN ROLES</p>
       <h2 class="sec-title reveal">在招方向</h2>
-      <p class="sec-desc reveal">涵盖头部互联网AI部、AI独角兽、AI初创 <br>展示内容基于公开信息，应要求，已脱敏，详情可添加私戳，持续更新。</p>
+      <p class="sec-desc reveal">涵盖头部互联网AI部、AI独角兽、AI初创，展示内容基于公开信息，应要求，已脱敏，详情可添加私戳，持续更新。</p>
       <div class="filter-panel reveal" id="filterPanel">
         <div class="filter-group">
           <span class="filter-group-label">按方向</span>
@@ -324,7 +315,6 @@
           </form>
           <div class="chat-foot">
             <p class="chat-hint">// 留言发送后在此显示，内容仅沟通的双方可见</p>
-            <button type="button" class="chat-new-link" id="contactNew">开启新对话</button>
           </div>
         </div>
       </div>
@@ -366,7 +356,7 @@
 
   </div><!-- /page -->
 
-  <script src="script.js?v=11"></script>
-  <script src="widgets.js?v=14"></script>
+  <script src="script.js?v=12"></script>
+  <script src="widgets.js?v=15"></script>
 </body>
 </html>

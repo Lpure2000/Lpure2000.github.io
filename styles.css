@@ -247,6 +247,7 @@ a.hero-tag:hover {
   transform: translate(-50%, -50%);
   animation: sunpulse 6s ease-in-out infinite;
   z-index: 3;
+  pointer-events: none;
 }
 @keyframes sunpulse {
   0%, 100% {
@@ -263,6 +264,7 @@ a.hero-tag:hover {
   transform-style: preserve-3d;
   animation: spin var(--t) linear infinite;
   animation-delay: var(--d);
+  pointer-events: none;
 }
 .s1 { --t: 12s; --d: 0s; }
 .s2 { --t: 18s; --d: -4.5s; }
@@ -271,6 +273,8 @@ a.hero-tag:hover {
 .planet {
   position: absolute; left: 50%;
   display: flex; align-items: center; gap: 8px;
+  padding: 12px 14px; margin: -12px -14px;
+  cursor: pointer; pointer-events: auto;
   text-decoration: none;
   transform: translateX(-50%) rotateX(-60deg);
   animation: spin-rev var(--t) linear infinite;
@@ -585,11 +589,6 @@ a.hero-tag:hover {
   padding: 0 14px 10px;
 }
 .chat-hint { margin: 0; font-family: var(--mono); font-size: 10px; letter-spacing: 0.3px; color: var(--dim); }
-.chat-new-link {
-  flex: none; background: none; border: none; padding: 0;
-  font-size: 11px; color: var(--orange); cursor: pointer;
-}
-.chat-new-link:hover { text-decoration: underline; }
 /* ===== 右下角“随时交流”悬浮胶囊 ===== */
 .float-chat {
   position: fixed; bottom: 24px; right: 24px; z-index: 60;
@@ -627,16 +626,11 @@ a.hero-tag:hover {
   padding: 13px 16px; border-bottom: 1px solid var(--line);
   font-size: 14px; font-weight: 700;
 }
-.fc-pop-actions { display: flex; align-items: center; gap: 10px; }
 .fc-pop-head button {
   background: none; border: none; color: var(--dim);
   font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px;
 }
 .fc-pop-head button:hover { color: var(--ink); }
-.fc-pop-head .fc-new {
-  font-size: 11px; color: var(--orange);
-  border: 1px solid rgba(255, 154, 61, 0.35); border-radius: 999px; padding: 3px 9px;
-}
 .capsule-badge {
   position: absolute; top: -6px; right: -4px;
   min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
@@ -679,48 +673,7 @@ a.hero-tag:hover {
 .chat-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; cursor: pointer; }
 .chat-toast strong { color: #ffe08a; }
 
-/* ===== 悬浮时钟 & 访问统计插件 ===== */
-.float-clock {
-  position: fixed; top: 18px; right: 24px; z-index: 50;
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 9px 18px; border-radius: 999px;
-  background: rgba(14, 16, 24, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
-  transition: transform .3s, border-color .3s, box-shadow .3s;
-}
-.float-clock:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 201, 60, 0.35);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 24px rgba(255, 170, 60, 0.1);
-}
-.fc-cal {
-  display: inline-flex; align-items: baseline; justify-content: center; gap: 1px;
-  padding: 5px 9px; border-radius: 7px; flex: none; white-space: nowrap;
-  background: linear-gradient(135deg, #ffc93c, #ff9a3d);
-  color: #1a1208; font-family: var(--mono); font-size: 12px; font-weight: 700; line-height: 1;
-  box-shadow: 0 3px 10px rgba(255, 154, 61, 0.3);
-}
-.fc-cal-month { font-size: 11px; font-weight: 600; opacity: 0.82; }
-.fc-cal-day-unit { font-size: 10px; font-weight: 600; opacity: 0.72; margin-left: 1px; }
-.fc-week {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 12px; color: #a8a3b0; white-space: nowrap;
-}
-.fc-time {
-  font-family: var(--disp); font-size: 18px; font-weight: 600; letter-spacing: 0.5px;
-  font-variant-numeric: tabular-nums; white-space: nowrap; color: #f5f2ec;
-}
-.fc-time i {
-  font-style: normal; color: #f2a65a;
-  animation: colon-blink 1s ease-in-out infinite;
-}
-@keyframes colon-blink {
-  0%, 45% { opacity: 1; }
-  50%, 95% { opacity: 0.25; }
-  100% { opacity: 1; }
-}
+/* ===== 访问统计插件 ===== */
 .widgets-section { padding: 10px 0 80px; }
 .widget-card { padding: 26px 28px; }
 .widget-head {
@@ -886,15 +839,19 @@ a.hero-tag:hover {
   .map-stat strong { font-size: 19px; }
   .map-stat-label { font-size: 11.5px; }
 
-  /* 7. 日历与随时交流：固定贴屏幕右侧 */
-  .float-clock {
-    top: 10px; right: 12px; left: auto;
-    transform: none; gap: 8px; padding: 6px 12px;
-  }
-  .float-clock:hover { transform: none; }
-  .fc-cal { padding: 3px 7px; font-size: 11px; }
-  .fc-week { font-size: 11px; gap: 5px; }
-  .fc-time { font-size: 14px; }
+  /* 7. 随时交流：固定贴屏幕右侧，重点阅读文字适当放大调亮 */
+  :root { --muted: #b7b2c0; --dim: #8e8999; }
+  .hero-sub { font-size: 16px; color: var(--muted); }
+  .sec-desc { font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .tile-label { font-size: 10px; color: var(--dim); }
+  .spec-key { font-size: 12.5px; color: #a8a3b2; }
+  .spec-chain { font-size: 14.5px; color: #cdc8d4; }
+  .job-co { font-size: 16px; }
+  .job-city { font-size: 12px; color: #a29dad; }
+  .job-role { font-size: 14.5px; color: #cfcad6; line-height: 1.75; }
+  .term-body code { font-size: 13px; color: #e0dce6; }
+  .c-dim { color: #8e8999; }
+  .chat-bubble { font-size: 14px; }
 
   .float-chat {
     bottom: 16px; right: 14px; left: auto;

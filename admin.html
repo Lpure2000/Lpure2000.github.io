@@ -129,8 +129,9 @@
       threads.forEach(t => {
         const el = document.createElement('div');
         el.className = 'thread-item' + (t.id === activeId ? ' active' : '');
+        const timeStr = new Date(t.updated_at).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         el.innerHTML = `
-          <div class="thread-top"><span>${escapeHtml(t.nickname || '访客 ' + t.id.slice(0, 6))}</span>${t.unread ? `<span class="badge">${t.unread}</span>` : ''}</div>
+          <div class="thread-top"><span>${escapeHtml(t.nickname || `访客 ${timeStr} · ${t.id.slice(0, 4)}`)}</span>${t.unread ? `<span class="badge">${t.unread}</span>` : ''}</div>
           ${t.contact ? `<div class="thread-contact">${escapeHtml(t.contact)}</div>` : ''}
           <div class="thread-last">${escapeHtml(t.last_message || '')}</div>`;
         el.onclick = () => { activeId = t.id; loadThreads(); loadMessages(); };

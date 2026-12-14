@@ -1,18 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-  const pad = n => String(n).padStart(2, '0');
-
-  const renderClock = () => {
-    const now = new Date();
-    document.getElementById('fcMonth').textContent = `${now.getMonth() + 1}月`;
-    document.getElementById('fcDay').textContent = pad(now.getDate());
-    document.getElementById('fcWeek').textContent = WEEKDAYS[now.getDay()];
-    document.getElementById('fcTime').innerHTML =
-      `${pad(now.getHours())}<i>:</i>${pad(now.getMinutes())}<i>:</i>${pad(now.getSeconds())}`;
-  };
-  renderClock();
-  setInterval(renderClock, 1000);
-
   // ===== 浏览分布地图 =====
   const STATS_ENABLED = true;
   const NS = 'lpure2000-github-io';
