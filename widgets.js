@@ -43,7 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ]
   };
 
-  const statusEl = document.getElementById('statsStatus');
   const mapStage = document.getElementById('mapStage');
 
   const renderMap = (data) => {
@@ -177,10 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem(seenKey, '1');
       }
       await refreshCounts();
-      statusEl.textContent = '实时统计中 · 每 60 秒刷新';
       setInterval(refreshCounts, 60000);
     } catch {
-      statusEl.textContent = '统计服务暂不可用';
       renderMap(DEMO_DATA);
     }
   };
@@ -191,7 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
       await initRealStats();
     } else {
       renderMap(DEMO_DATA);
-      statusEl.textContent = '演示数据 · 待启用';
     }
   };
 
