@@ -1,14 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 窄屏整体等比缩放（页面按 1080px 桌面宽度排版，悬浮组件共用同一缩放系数）
-  const page = document.getElementById('page');
-  const fitPage = () => {
-    const w = document.documentElement.clientWidth;
-    const scale = Math.min(1, w < 768 ? Math.max(0, w - 36) / 1080 : w / 1080);
-    page.style.zoom = scale;
-    document.documentElement.style.setProperty('--ui-scale', scale);
-  };
-  fitPage();
-  window.addEventListener('resize', fitPage);
+  // 首页“点击开始浏览”：展开/收起太阳系导航
+  const browseToggle = document.getElementById('browseToggle');
+  const heroSection = document.querySelector('.hero');
+  browseToggle.addEventListener('click', () => {
+    const open = heroSection.classList.toggle('orbit-open');
+    browseToggle.setAttribute('aria-expanded', String(open));
+    browseToggle.querySelector('span').textContent = open ? '收起星球导航' : '点击开始浏览';
+  });
 
   // 岗位筛选（方向 + 地点 + 公司三维度组合）
   const filterBars = document.querySelectorAll('.filter-bar');

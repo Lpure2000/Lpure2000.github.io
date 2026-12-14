@@ -19,7 +19,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
   font-family: "Space Grotesk", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
@@ -31,10 +31,13 @@ body {
 
 ::selection { background: rgba(255, 201, 60, 0.35); color: #fff; }
 
-.container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-/* 桌面排版固定 1080px 宽，窄屏由 script.js 整体等比缩放 */
-.page { width: 1080px; margin: 0 auto; }
+.page { width: 100%; margin: 0 auto; }
+
+@media (min-width: 1600px) {
+  .container { max-width: 1200px; }
+}
 
 /* 极光背景 */
 .aurora {
@@ -156,6 +159,17 @@ body {
 
 /* 首屏联系图标 */
 .hero-links { display: flex; gap: 12px; margin-top: 22px; }
+.browse-toggle {
+  display: none; align-items: center; gap: 8px;
+  margin-top: 18px; padding: 9px 16px; border-radius: 999px;
+  background: var(--glass); border: 1px solid rgba(255, 201, 60, 0.35);
+  color: #ffe08a; font-size: 13px; cursor: pointer;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .25s, border-color .25s;
+}
+.browse-toggle:hover { background: var(--glass-strong); border-color: rgba(255, 201, 60, 0.6); }
+.browse-toggle-arrow { font-size: 12px; transition: transform .3s; }
+.browse-toggle[aria-expanded="true"] .browse-toggle-arrow { transform: rotate(180deg); }
 .hlink {
   width: 42px; height: 42px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
@@ -664,17 +678,6 @@ a.hero-tag:hover {
 }
 .chat-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; cursor: pointer; }
 .chat-toast strong { color: #ffe08a; }
-@media (max-width: 768px) {
-  .float-chat {
-    bottom: 20px; right: auto; left: 50%;
-    transform: translateX(-50%) scale(var(--ui-scale, 1));
-    transform-origin: bottom center;
-    align-items: center;
-  }
-  .float-chat:has(.fc-pop:not([hidden])) {
-    transform: translateX(-50%) scale(max(var(--ui-scale, 1), 0.8));
-  }
-}
 
 /* ===== 悬浮时钟 & 访问统计插件 ===== */
 .float-clock {
@@ -718,15 +721,6 @@ a.hero-tag:hover {
   50%, 95% { opacity: 0.25; }
   100% { opacity: 1; }
 }
-@media (max-width: 768px) {
-  .float-clock {
-    top: 12px; right: auto; left: 50%;
-    transform: translateX(-50%) scale(var(--ui-scale, 1));
-    transform-origin: top center;
-  }
-  .float-clock:hover { transform: translateX(-50%) scale(var(--ui-scale, 1)); }
-}
-
 .widgets-section { padding: 10px 0 80px; }
 .widget-card { padding: 26px 28px; }
 .widget-head {
@@ -817,3 +811,98 @@ a.hero-tag:hover {
 }
 
 
+
+/* ===== 手机端自适应排版（<=768px） ===== */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+
+  /* 1. 首屏：纵向排列，太阳系默认隐藏，点击开始浏览展开 */
+  .hero { padding: 68px 0 40px; }
+  .hero-inner { display: flex; flex-direction: column; gap: 28px; }
+  .hero-text { gap: 12px; align-items: center; }
+  .hero-lulu { height: 88px; }
+  .eyebrow { font-size: 10px; letter-spacing: 1.5px; padding: 5px 12px; margin-bottom: 14px; }
+  .wave-title { font-size: 36px; letter-spacing: 0.5px; }
+  .hero-sub { font-size: 15px; margin-top: 12px; max-width: none; white-space: nowrap; }
+  .hero-tags { margin-top: 16px; gap: 8px; }
+  .hero-tag { font-size: 12px; padding: 6px 12px; }
+  .hero-links { margin-top: 16px; }
+  .browse-toggle { display: inline-flex; }
+  .orbit-nav { display: none; padding: 0; width: 100%; }
+  .hero.orbit-open .orbit-nav { display: block; animation: pop-in .35s ease both; }
+  .orbit-stage { width: min(290px, 80vw); margin: 0 auto; }
+
+  /* 通用板块 */
+  .section { padding: 44px 0; }
+  .sec-index { font-size: 11px; letter-spacing: 3px; }
+  .sec-title { font-size: 25px; margin-bottom: 10px; }
+  .sec-desc { font-size: 13.5px; }
+
+  /* 2. PROFILE：两项数据并排 */
+  .bento { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+  .tile { padding: 20px 16px; }
+  .tile-num { font-size: 32px; }
+  .tile-plus { font-size: 18px; }
+  .tile-label { font-size: 9.5px; letter-spacing: 1px; }
+  .tile-wide { padding: 6px 16px; }
+  .spec-row { grid-template-columns: 80px 1fr; gap: 12px; padding: 14px 4px; }
+  .spec-key { font-size: 12px; letter-spacing: 1px; gap: 6px; }
+  .spec-chain { font-size: 13.5px; line-height: 1.7; overflow-wrap: break-word; }
+
+  /* 3. 在招方向：筛选按钮与单列职位卡片 */
+  .filter-panel { margin: 20px 0 6px; gap: 12px; }
+  .filter-group { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .filter-group-label { width: auto; font-size: 11px; letter-spacing: 1.5px; }
+  .filter-bar { gap: 8px; }
+  .filter-btn { font-size: 11px; padding: 6px 12px; letter-spacing: 1px; }
+  .job-list { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .job-card { padding: 18px; gap: 7px; }
+  .job-co { font-size: 15px; flex-wrap: wrap; gap: 6px; }
+  .job-city { font-size: 11px; }
+  .job-role { font-size: 13.5px; line-height: 1.7; margin-top: 4px; overflow-wrap: break-word; }
+
+  /* 4. 我的工作台：贴近屏幕宽度，减少内部空白 */
+  .terminal { width: 100%; margin: 44px auto 0; }
+  .terminal-lulu { height: 58px; top: -34px; right: 8px; }
+  .term-bar { padding: 11px 14px; }
+  .term-body { padding: 16px 14px 18px; overflow-x: auto; }
+  .term-body code { font-size: 12px; line-height: 1.9; }
+
+  /* 5. 开启一次对话：贴近屏幕宽度 */
+  .contact-card { max-width: 100%; margin: 44px auto 0; padding: 30px 16px 20px; }
+  .contact-lulu { height: 66px; top: -32px; right: 0; }
+  .contact-lead { font-size: 16px; white-space: normal; line-height: 1.7; }
+  .contact-actions { flex-direction: column; align-items: stretch; gap: 10px; margin: 18px 0; }
+  .btn-ghost { padding: 11px 16px; font-size: 13px; }
+  .chat-panel { max-width: 100%; margin-bottom: 0; }
+  .chat-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .chat-input-row input { font-size: 12px; padding: 10px; }
+
+  /* 6. 浏览分布：贴近屏幕宽度 */
+  .widgets-section { padding: 8px 0 48px; }
+  .map-card { max-width: 100%; padding: 18px 14px 14px; }
+  .map-summary { gap: 16px; justify-content: space-between; }
+  .map-stat { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .map-stat strong { font-size: 19px; }
+  .map-stat-label { font-size: 11.5px; }
+
+  /* 7. 日历与随时交流：固定贴屏幕右侧 */
+  .float-clock {
+    top: 10px; right: 12px; left: auto;
+    transform: none; gap: 8px; padding: 6px 12px;
+  }
+  .float-clock:hover { transform: none; }
+  .fc-cal { padding: 3px 7px; font-size: 11px; }
+  .fc-week { font-size: 11px; gap: 5px; }
+  .fc-time { font-size: 14px; }
+
+  .float-chat {
+    bottom: 16px; right: 14px; left: auto;
+    transform: none; align-items: flex-end;
+  }
+  .chat-capsule { padding: 11px 16px; font-size: 13px; }
+  .fc-pop { width: min(320px, calc(100vw - 28px)); }
+  .chat-toast { bottom: 84px; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+
+  .site-footer { padding: 28px 16px 36px; font-size: 10px; letter-spacing: 1px; }
+}
