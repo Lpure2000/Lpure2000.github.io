@@ -121,9 +121,13 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const abacus = async (path) => {
-    const res = await fetch(`${API}${path}`);
-    const data = await res.json().catch(() => ({}));
-    return { ok: res.ok, status: res.status, value: typeof data.value === 'number' ? data.value : null };
+    try {
+      const res = await fetch(`${API}${path}`, { signal: AbortSignal.timeout(8000) });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, value: typeof data.value === 'number' ? data.value : null };
+    } catch {
+      return { ok: false, status: 0, value: null };
+    }
   };
 
   const hashText = async (text) => {
@@ -152,8 +156,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const keys = ['uniq_ips', ...CITY_NODES.slice(0, 12).map(n => `reg_${n.slug}`)];
     const results = await Promise.all(keys.map(k => abacus(`/get/${NS}/${k}`)));
     const uv = results[0].value || 0;
-    const regionVals = results.slice(1);
-    const domestic = regionVals.slice(0, 11).reduce((s, v) => s + (v || 0), 0);
+    const regionVals = results.slice(1).map(r => (typeof r.value === 'number' ? r.value : 0));
+    const domestic = regionVals.slice(0, 11).reduce((s, v) => s + v, 0);
     const overseas = regionVals[11] || 0;
     renderMap({
       domestic, overseas, uv,
@@ -187,7 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem(seenKey, '1');
       }
       await refreshCounts();
-      statusEl.textContent = '实时在线 · 每 60 秒刷新';
+      statusEl.textContent = '实时统计中 · 每 60 秒刷新';
       setInterval(refreshCounts, 60000);
     } catch {
       statusEl.textContent = '统计服务暂不可用';
