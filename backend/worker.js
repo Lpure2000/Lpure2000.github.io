@@ -4,15 +4,19 @@ const ALLOWED_ORIGINS = new Set([
   'http://localhost:8765'
 ]);
 
+const CORS_HEADERS = (origin) => ({
+  'Access-Control-Allow-Origin': origin,
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'Cache-Control': 'no-store'
+});
+
 const json = (data, status = 200, origin = '') =>
-  new Response(JSON.stringify(data), {
+  new Response(status === 204 ? null : JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Access-Control-Allow-Origin': origin,
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      'Cache-Control': 'no-store'
+      ...CORS_HEADERS(origin)
     }
   });
 
