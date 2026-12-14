@@ -7,6 +7,13 @@ document.addEventListener('DOMContentLoaded', () => {
     browseToggle.setAttribute('aria-expanded', String(open));
     browseToggle.querySelector('span').textContent = open ? '收起星球导航' : '点击开始浏览';
   });
+  document.querySelectorAll('.planet').forEach(p => {
+    p.addEventListener('click', () => {
+      heroSection.classList.remove('orbit-open');
+      browseToggle.setAttribute('aria-expanded', 'false');
+      browseToggle.querySelector('span').textContent = '点击开始浏览';
+    });
+  });
 
   // 岗位筛选（方向 + 地点 + 公司三维度组合）
   const filterBars = document.querySelectorAll('.filter-bar');
@@ -91,35 +98,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { threshold: 0.5 });
   document.querySelectorAll('.tile-num').forEach(el => numIO.observe(el));
-
-  // 首页噜噜：鼠标视差 + 悬停挥手
-  const luluWrap = document.querySelector('.hero-lulu-wrap');
-  const heroLulu = document.getElementById('heroLulu');
-  if (luluWrap && matchMedia('(pointer: fine)').matches) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, rafId = null;
-    const tick = () => {
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      luluWrap.style.transform = `translate(${cx * 12}px, ${cy * 8}px) rotate(${cx * 3.5}deg)`;
-      rafId = (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) ? requestAnimationFrame(tick) : null;
-    };
-    const kick = () => { if (!rafId) rafId = requestAnimationFrame(tick); };
-    window.addEventListener('mousemove', e => {
-      tx = (e.clientX / innerWidth - 0.5) * 2;
-      ty = (e.clientY / innerHeight - 0.5) * 2;
-      kick();
-    }, { passive: true });
-  }
-  if (heroLulu) {
-    heroLulu.addEventListener('mouseenter', () => {
-      heroLulu.classList.remove('waving');
-      void heroLulu.offsetWidth;
-      heroLulu.classList.add('waving');
-    });
-    heroLulu.addEventListener('animationend', e => {
-      if (e.animationName === 'lulu-wave') heroLulu.classList.remove('waving');
-    });
-  }
 
   // 微信复制
   const toast = document.createElement('span');
