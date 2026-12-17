@@ -15,12 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 岗位筛选（地点、公司各自支持多选，分类内取并集，跨分类取交集）
+  // 岗位筛选（方向、地点、公司各自支持多选，分类内取并集，跨分类取交集）
   const filterBars = document.querySelectorAll('.filter-bar');
   const rows = document.querySelectorAll('.job-card');
   const jobEmpty = document.getElementById('jobEmpty');
   const jobCount = document.getElementById('jobCount');
-  const activeFilters = { city: new Set(), company: new Set() };
+  const activeFilters = { industry: new Set(), city: new Set(), company: new Set() };
 
   const applyFilters = () => {
     filterBars.forEach(bar => {
@@ -34,15 +34,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     let visible = 0;
     rows.forEach(r => {
+      const industries = (r.dataset.industry || '').split(/\s+/);
       const cities = (r.dataset.cities || '').split(/\s+/);
+      const matchIndustry = activeFilters.industry.size === 0 || [...activeFilters.industry].some(i => industries.includes(i));
       const matchCity = activeFilters.city.size === 0 || [...activeFilters.city].some(c => cities.includes(c));
       const matchCompany = activeFilters.company.size === 0 || activeFilters.company.has(r.dataset.company);
-      const show = matchCity && matchCompany;
+      const show = matchIndustry && matchCity && matchCompany;
       r.classList.toggle('hide', !show);
       if (show) visible++;
     });
     if (jobCount) {
-      const filtered = activeFilters.city.size > 0 || activeFilters.company.size > 0;
+      const filtered = activeFilters.industry.size > 0 || activeFilters.city.size > 0 || activeFilters.company.size > 0;
       jobCount.innerHTML = visible === 0
         ? '暂未筛到完全匹配的机会'
         : filtered
