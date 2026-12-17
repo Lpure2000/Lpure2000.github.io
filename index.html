@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lpure'小噜 · AI 人才连接者</title>
   <meta name="description" content="AI 时代的中高端人才寻访：大模型、算法工程、产品与运营方向的定向寻访与岗位地图。">
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=34">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,9 +46,9 @@
           </h1>
           <p class="hero-sub">在 AI 时代，把对的<em>人</em>连接到对的<em>位置</em>。</p>
           <div class="hero-tags">
-            <a class="hero-tag" href="#jobs" data-industry="AI算法">AI算法</a>
-            <a class="hero-tag" href="#jobs" data-industry="具身算法">具身算法</a>
-            <a class="hero-tag" href="#jobs" data-industry="Infra">Infra</a>
+            <span class="hero-tag">AI算法</span>
+            <span class="hero-tag">具身算法</span>
+            <span class="hero-tag">Infra</span>
             <span class="hero-tag">行业资讯</span>
           </div>
           <div class="hero-links">
@@ -61,11 +61,11 @@
             <button class="hlink" id="wechatCopy" data-copy-wechat type="button" aria-label="复制微信号">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.3 4C5.3 4 2 6.9 2 10.4c0 2 1.1 3.7 2.8 4.9l-.7 2.3 2.6-1.3c.8.3 1.6.4 2.5.4h.3a6.6 6.6 0 0 1-.3-2c0-3.5 3.2-6.3 7.1-6.3h.3C16.3 6 13.2 4 9.3 4zM6.8 8.8a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8zM22 13.9c0-2.9-2.7-5.2-6-5.2s-6 2.3-6 5.2 2.7 5.2 6 5.2c.7 0 1.4-.1 2-.3l2.2 1.1-.6-2c1.5-.9 2.4-2.4 2.4-4zm-8-1.6a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zm4 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>
             </button>
+            <button class="browse-toggle" id="browseToggle" type="button" aria-expanded="false">
+              <span>点击开始浏览</span>
+              <span class="browse-toggle-arrow">↓</span>
+            </button>
           </div>
-          <button class="browse-toggle" id="browseToggle" type="button" aria-expanded="false">
-            <span>点击开始浏览</span>
-            <span class="browse-toggle-arrow">↓</span>
-          </button>
         </div>
       </div>
       <div class="orbit-nav">
@@ -136,16 +136,6 @@
       <p class="sec-desc reveal">涵盖头部互联网AI部、AI独角兽、AI初创，展示内容基于公开信息，详情可添加私戳，持续更新。</p>
       <div class="filter-panel reveal" id="filterPanel">
         <div class="filter-group">
-          <span class="filter-group-label">按方向</span>
-          <div class="filter-bar" data-type="industry">
-            <button class="filter-btn active" data-filter="all">全部</button>
-            <button class="filter-btn" data-filter="AI算法">AI算法</button>
-            <button class="filter-btn" data-filter="具身算法">具身算法</button>
-            <button class="filter-btn" data-filter="Infra">Infra</button>
-          </div>
-        </div>
-        <div class="filter-group">
-          <span class="filter-group-label">按地点</span>
           <div class="filter-bar" data-type="city">
             <button class="filter-btn active" data-filter="all">全部</button>
             <button class="filter-btn" data-filter="北京">北京</button>
@@ -155,117 +145,116 @@
           </div>
         </div>
         <div class="filter-group">
-          <span class="filter-group-label">按公司</span>
           <div class="filter-bar" data-type="company">
             <button class="filter-btn active" data-filter="all">全部</button>
-            <button class="filter-btn" data-filter="某头部互联网">某头部互联网</button>
-            <button class="filter-btn" data-filter="某独角兽">某独角兽</button>
-            <button class="filter-btn" data-filter="某初创">某初创</button>
+            <button class="filter-btn" data-filter="某头部互联网">中大厂</button>
+            <button class="filter-btn" data-filter="某独角兽">独角兽</button>
+            <button class="filter-btn" data-filter="某初创">初创</button>
           </div>
         </div>
       </div>
       <div class="job-list">
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 杭州 深圳" data-company="某头部互联网">
-          <span class="job-co"><span class="job-idx">01</span>某头部互联网-J</span>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 杭州 深圳" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">01</span>某中大厂-J</span>
           <span class="job-city">北京 = 上海 &gt; 杭州 = 深圳</span>
           <div class="job-role">
             <p><strong>基模：</strong>人才密度高、覆盖RL、Agentic、安全、图像生成、视频生成等</p>
             <p><strong>Infra：</strong>参与LLM、多模态推理等框架研发</p>
             <p><strong>非基模：</strong>基模上下游&amp;独立产品，Agentic、后训练算法</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="杭州 北京" data-company="某头部互联网">
-          <span class="job-co"><span class="job-idx">02</span>某头部互联网-L</span>
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="杭州 北京" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">02</span>某中大厂-L</span>
           <span class="job-city">杭州 &gt; 北京</span>
           <div class="job-role">
             <p><strong>基模：</strong>agent：Agentic、code算法等</p>
             <p><strong>Infra：</strong>为内部多个业务部门提供应用研发基础设施</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法" data-cities="北京 上海" data-company="某头部互联网">
-          <span class="job-co"><span class="job-idx">03</span>某头部互联网-S</span>
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法" data-cities="北京 上海" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">03</span>某中大厂-S</span>
           <span class="job-city">北京 &gt;&gt;&gt; 上海</span>
           <div class="job-role">
             <p><strong>基模：</strong>自研大模型llm基模，覆盖预训练、后训练等核心方向；多模态部独立融资，招多模态理解、生成、3D等</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 杭州" data-company="某头部互联网">
-          <span class="job-co"><span class="job-idx">04</span>某头部互联网-S</span>
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 杭州" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">04</span>某中大厂-S</span>
           <span class="job-city">北京 = 上海 &gt; 杭州</span>
           <div class="job-role">
             <p><strong>基模：</strong>自研基础模型团队，覆盖LLM预训练、后训练，多模态理解、生成等方向</p>
             <p><strong>Infra：</strong>覆盖co-design、推理/训练等</p>
             <p><strong>非基模：</strong>涉及预训练、后训练等方向，参与模型底层技术研发并部署于搜广推等真实业务场景</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 深圳 上海 杭州" data-company="某头部互联网">
-          <span class="job-co"><span class="job-idx">05</span>某头部互联网-X</span>
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 深圳 上海 杭州" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">05</span>某中大厂-X</span>
           <span class="job-city">北京 = 深圳 &gt; 上海 &gt; 杭州</span>
           <div class="job-role">
             <p><strong>基模：</strong>自研基础模型团队：覆盖LLM预训练、后训练、多模态理解、生成等方向</p>
             <p><strong>Infra：</strong>涉及LLM&amp;多模态等框架研发</p>
             <p><strong>非基模：</strong>探索社交、游戏等方向的算法研究与应用</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="杭州 北京" data-company="某头部互联网">
-          <span class="job-co"><span class="job-idx">06</span>某头部互联网-Y</span>
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="杭州 北京" data-company="某头部互联网">
+          <span class="job-co"><span class="job-idx">06</span>某中大厂-Y</span>
           <span class="job-city">杭州 &gt; 北京</span>
           <div class="job-role">
             <p><strong>基模：</strong>覆盖LLM预训练、后训练、多模态理解等算法</p>
             <p><strong>Infra：</strong>涉及LLM&amp;多模态等框架研发</p>
             <p><strong>非基模：</strong>探索金融、医疗等方向的算法研究与应用</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 杭州" data-company="某独角兽">
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 杭州" data-company="某独角兽">
           <span class="job-co"><span class="job-idx">07</span>某大模型独角兽-K</span>
           <span class="job-city">北京 = 杭州</span>
           <div class="job-role">
             <p><strong>基模：</strong>覆盖LLM预训练、后训练、多模态理解等方向</p>
             <p><strong>Infra：</strong>推理、训练、算子等</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
           <span class="job-co"><span class="job-idx">08</span>某大模型独角兽-X</span>
           <span class="job-city">北京 = 上海</span>
           <div class="job-role">
             <p><strong>基模：</strong>LLM预训练、后训练、Agent、多模态生成等方向</p>
             <p><strong>Infra：</strong>推理、训练、调度等</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
           <span class="job-co"><span class="job-idx">09</span>某大模型独角兽-Y</span>
           <span class="job-city">北京 = 上海</span>
           <div class="job-role">
             <p><strong>基模：</strong>LLM预训练、后训练等、Agent等方向</p>
             <p><strong>Infra：</strong>推理、训练、算子等</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 深圳" data-company="某独角兽">
-          <span class="job-co"><span class="job-idx">10</span>某大模型独角兽</span>
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海 深圳" data-company="某独角兽">
+          <span class="job-co"><span class="job-idx">10</span>某大模型独角兽-E</span>
           <span class="job-city">北京 = 上海 = 深圳</span>
           <div class="job-role">
             <p><strong>基模：</strong>Agent预训练、后训练、评测等</p>
             <p><strong>Infra：</strong>推理、训练等</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="上海" data-company="某独角兽">
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="上海" data-company="某独角兽">
           <span class="job-co"><span class="job-idx">11</span>某大模型独角兽-L</span>
           <span class="job-city">上海</span>
           <div class="job-role">
             <p><strong>基模：</strong>Agent预训练、后训练、多模态理解、评测等，主攻记忆赛道</p>
             <p><strong>Infra：</strong>推理、训练、算子等</p>
           </div>
-        </a>
-        <a href="#contact" class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
+        </div>
+        <div class="job-card glass reveal" data-industry="AI算法 Infra" data-cities="北京 上海" data-company="某独角兽">
           <span class="job-co"><span class="job-idx">12</span>某大模型独角兽-N</span>
           <span class="job-city">北京 = 上海</span>
           <div class="job-role">
             <p><strong>基模：</strong>多模态数据、预训练、Agent等，主攻垂域</p>
             <p><strong>Infra：</strong>多模态infra</p>
           </div>
-        </a>
+        </div>
       </div>
-      <p class="job-empty" id="jobEmpty" hidden>暂无完全匹配的岗位，点击卡片或 <a href="#contact">联系我</a> 获取最新机会</p>
+      <p class="job-empty" id="jobEmpty" hidden>暂无完全匹配的岗位，可 <a href="#contact">联系我</a> 获取最新机会</p>
     </div>
   </section>
 
@@ -351,7 +340,7 @@
 
   </div><!-- /page -->
 
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=17"></script>
   <script src="widgets.js?v=16"></script>
 </body>
 </html>

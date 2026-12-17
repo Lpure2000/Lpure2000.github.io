@@ -15,58 +15,80 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 岗位筛选（方向 + 地点 + 公司三维度组合）
+  // 岗位筛选（地点、公司各自支持多选，分类内取并集，跨分类取交集）
   const filterBars = document.querySelectorAll('.filter-bar');
   const rows = document.querySelectorAll('.job-card');
   const jobEmpty = document.getElementById('jobEmpty');
-  const activeFilters = { industry: 'all', city: 'all', company: 'all' };
+  const activeFilters = { city: new Set(), company: new Set() };
 
-  const setFilter = (type, value) => {
-    if (!(type in activeFilters)) return;
-    activeFilters[type] = value;
-    const bar = document.querySelector(`.filter-bar[data-type="${type}"]`);
-    if (bar) {
-      bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === value));
-    }
+  const applyFilters = () => {
+    filterBars.forEach(bar => {
+      const selected = activeFilters[bar.dataset.type];
+      bar.querySelectorAll('.filter-btn').forEach(b => {
+        const val = b.dataset.filter;
+        const active = val === 'all' ? selected.size === 0 : selected.has(val);
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
     let visible = 0;
     rows.forEach(r => {
-      const matchIndustry = activeFilters.industry === 'all' || (r.dataset.industry || '').split(/\s+/).includes(activeFilters.industry);
-      const matchCity = activeFilters.city === 'all' || (r.dataset.cities || '').split(/\s+/).includes(activeFilters.city);
-      const matchCompany = activeFilters.company === 'all' || r.dataset.company === activeFilters.company;
-      const show = matchIndustry && matchCity && matchCompany;
+      const cities = (r.dataset.cities || '').split(/\s+/);
+      const matchCity = activeFilters.city.size === 0 || [...activeFilters.city].some(c => cities.includes(c));
+      const matchCompany = activeFilters.company.size === 0 || activeFilters.company.has(r.dataset.company);
+      const show = matchCity && matchCompany;
       r.classList.toggle('hide', !show);
       if (show) visible++;
     });
     if (jobEmpty) jobEmpty.hidden = visible > 0;
   };
 
-  // 统计各筛选项对应的职位数量
-  filterBars.forEach(bar => {
-    const dataKey = bar.dataset.type === 'city' ? 'cities' : bar.dataset.type;
-    bar.querySelectorAll('.filter-btn').forEach(btn => {
-      const val = btn.dataset.filter;
-      const count = val === 'all'
-        ? rows.length
-        : Array.from(rows).filter(r => (r.dataset[dataKey] || '').split(/\s+/).includes(val)).length;
-      const badge = document.createElement('span');
-      badge.className = 'filter-count';
-      badge.textContent = count;
-      btn.appendChild(badge);
-    });
-  });
-
   filterBars.forEach(bar => {
     bar.addEventListener('click', e => {
       const btn = e.target.closest('.filter-btn');
       if (!btn) return;
-      setFilter(bar.dataset.type, btn.dataset.filter);
+      const selected = activeFilters[bar.dataset.type];
+      const val = btn.dataset.filter;
+      if (val === 'all') {
+        selected.clear();
+      } else if (selected.has(val)) {
+        selected.delete(val);
+      } else {
+        selected.add(val);
+      }
+      applyFilters();
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
     });
   });
+  applyFilters();
 
-  // 首屏方向标签：跳转至在招方向并应用对应方向筛选
-  document.querySelectorAll('.hero-tag').forEach(tag => {
-    tag.addEventListener('click', () => setFilter('industry', tag.dataset.industry));
-  });
+  // 覆盖式滚动条：悬浮于页面之上，不占用布局宽度
+  const sbThumb = document.createElement('div');
+  sbThumb.className = 'overlay-scrollbar';
+  sbThumb.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(sbThumb);
+  let sbIdleTimer;
+  const updateOverlayScrollbar = () => {
+    const doc = document.documentElement;
+    const maxScroll = doc.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) {
+      sbThumb.style.opacity = '0';
+      return;
+    }
+    const thumbH = Math.max(36, (window.innerHeight / doc.scrollHeight) * window.innerHeight);
+    const thumbTop = (window.scrollY / maxScroll) * (window.innerHeight - thumbH);
+    sbThumb.style.height = `${thumbH}px`;
+    sbThumb.style.transform = `translateY(${thumbTop}px)`;
+    sbThumb.style.opacity = '1';
+  };
+  updateOverlayScrollbar();
+  window.addEventListener('scroll', () => {
+    updateOverlayScrollbar();
+    sbThumb.classList.add('scrolling');
+    clearTimeout(sbIdleTimer);
+    sbIdleTimer = setTimeout(() => sbThumb.classList.remove('scrolling'), 500);
+  }, { passive: true });
+  new ResizeObserver(updateOverlayScrollbar).observe(document.body);
 
   // 滚动渐显
   const io = new IntersectionObserver(entries => {
