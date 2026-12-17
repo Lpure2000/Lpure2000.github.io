@@ -400,8 +400,13 @@ a.hero-tag:hover {
   color: #0b0d14; background: linear-gradient(120deg, var(--amber), var(--orange));
   border-color: transparent; font-weight: 700;
 }
+.job-count {
+  margin: 14px 2px 0;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 1px; color: var(--dim);
+}
+.job-count strong { color: var(--orange); font-weight: 500; }
 .job-list {
-  margin-top: 22px;
+  margin-top: 16px;
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
 }
 .job-card {
@@ -782,7 +787,7 @@ a.hero-tag:hover {
     flex: none; white-space: nowrap;
     font-size: 12.5px; padding: 7px 14px; letter-spacing: 0.5px;
   }
-  .job-list { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .job-list { grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
   .job-card { padding: 18px; gap: 8px; }
   .job-co { font-size: 15px; flex-wrap: wrap; gap: 6px; }
   .job-city {

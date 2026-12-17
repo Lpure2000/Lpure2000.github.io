@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterBars = document.querySelectorAll('.filter-bar');
   const rows = document.querySelectorAll('.job-card');
   const jobEmpty = document.getElementById('jobEmpty');
+  const jobCount = document.getElementById('jobCount');
   const activeFilters = { city: new Set(), company: new Set() };
 
   const applyFilters = () => {
@@ -40,6 +41,14 @@ document.addEventListener('DOMContentLoaded', () => {
       r.classList.toggle('hide', !show);
       if (show) visible++;
     });
+    if (jobCount) {
+      const filtered = activeFilters.city.size > 0 || activeFilters.company.size > 0;
+      jobCount.innerHTML = visible === 0
+        ? '暂未筛到完全匹配的机会'
+        : filtered
+          ? `已为你筛出 <strong>${visible}</strong> 个匹配机会`
+          : `共 <strong>${visible}</strong> 个在招机会`;
+    }
     if (jobEmpty) jobEmpty.hidden = visible > 0;
   };
 
