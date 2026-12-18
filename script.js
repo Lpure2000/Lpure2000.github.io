@@ -157,4 +157,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // 邮箱复制：手机端（触屏）点击邮箱链接改为复制地址，桌面端仍走 mailto
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const EMAIL = 'lpureliu@163.com';
+  const emailToast = document.createElement('span');
+  emailToast.className = 'copy-toast';
+  emailToast.textContent = `已复制邮箱：${EMAIL}`;
+  document.body.appendChild(emailToast);
+  let emailToastTimer;
+  document.querySelectorAll('[data-copy-email]').forEach(link => {
+    link.addEventListener('click', async e => {
+      if (!isTouchDevice) return;
+      e.preventDefault();
+      try {
+        await navigator.clipboard.writeText(EMAIL);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = EMAIL;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      emailToast.classList.add('show');
+      clearTimeout(emailToastTimer);
+      emailToastTimer = setTimeout(() => emailToast.classList.remove('show'), 1800);
+    });
+  });
+
 });
